@@ -2,7 +2,6 @@ import { DOC_LINKS, Link, NEWS_LINKS } from './links';
 import { QUESTIONS } from './questions';
 import { SEQUENCE } from './sequence';
 
-/** Hits the network, so it only runs with CHECK_LINKS=1 (see the `links` job in CI). */
 const env = (globalThis as { process?: { env: Record<string, string | undefined> } }).process?.env;
 
 const OFFICIAL_HOSTS = new Set([
@@ -23,15 +22,16 @@ const URLS = [...new Set(EVIDENCE.map((link) => link.url))].filter((url) =>
   OFFICIAL_HOSTS.has(new URL(url).hostname),
 );
 
-/** platform.claude.com answers 200 with this title for pages that do not exist. */
+/** Titles of not-found pages. platform.claude.com serves its own with HTTP 200. */
 const SOFT_404_TITLE = /^(Documentation \| Claude Platform$|Not Found)/;
 
-function sameAddress(url: string): string {
+function normalize(url: string): string {
   const u = new URL(url);
   u.hash = '';
   return u.href.replace(/\/$/, '');
 }
 
+// Hits the network, so plain `ng test` skips it. CI runs it in the `links` job.
 describe.skipIf(env?.['CHECK_LINKS'] !== '1')('evidence links (live)', () => {
   it.each(URLS)(
     '%s opens a real page at the same address',
@@ -41,7 +41,7 @@ describe.skipIf(env?.['CHECK_LINKS'] !== '1')('evidence links (live)', () => {
       const title = /<title[^>]*>([^<]*)<\/title>/i.exec(html)?.[1].trim() ?? '';
       const problems = [
         !res.ok && `HTTP ${res.status}`,
-        sameAddress(res.url) !== sameAddress(url) && 'redirected elsewhere',
+        normalize(res.url) !== normalize(url) && 'redirected elsewhere',
         SOFT_404_TITLE.test(title) && 'not-found page',
       ].filter(Boolean);
       expect(problems, `${url}\n  final URL: ${res.url}\n  title: ${title}`).toEqual([]);

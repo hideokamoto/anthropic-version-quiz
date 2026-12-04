@@ -31,6 +31,20 @@ jobs:
         with:
           path: dist/anthropic-version-quiz/browser
 
+  # Evidence links can rot without any change here, so this job is kept out of deploy's needs.
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx ng test --watch=false --include src/app/data/links.live.spec.ts
+        env:
+          CHECK_LINKS: '1'
+
   deploy:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     needs: build

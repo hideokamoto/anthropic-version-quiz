@@ -76,6 +76,10 @@ export const NEWS_LINKS = {
   opus46: { label: 'Introducing Claude Opus 4.6', url: `${NEWS}/claude-opus-4-6` },
   sonnet46: { label: 'Introducing Claude Sonnet 4.6', url: `${NEWS}/claude-sonnet-4-6` },
   opus47: { label: 'Introducing Claude Opus 4.7', url: `${NEWS}/claude-opus-4-7` },
+  claudeDesign: {
+    label: 'Introducing Claude Design by Anthropic Labs',
+    url: `${NEWS}/claude-design-anthropic-labs`,
+  },
   opus48: { label: 'Introducing Claude Opus 4.8', url: `${NEWS}/claude-opus-4-8` },
   fable5: { label: 'Claude Fable 5 and Claude Mythos 5', url: `${NEWS}/claude-fable-5-mythos-5` },
   fable5Redeploy: { label: 'Redeploying Claude Fable 5', url: `${NEWS}/redeploying-fable-5` },
@@ -141,9 +145,9 @@ export const DOC_LINKS = {
   effort: { label: 'Effort', url: `${DOCS}/build-with-claude/effort` },
   promptCaching: { label: 'Prompt caching', url: `${DOCS}/build-with-claude/prompt-caching` },
   contextWindows: { label: 'Context windows', url: `${DOCS}/build-with-claude/context-windows` },
-  claudeAiReleaseNotes: {
-    label: { ja: 'Claude ヘルプセンター：Release notes', en: 'Claude Help Center: Release notes' },
-    url: `${SUPPORT}/12138966-release-notes`,
+  changelog: {
+    label: { ja: 'Claude Changelog（claude.com）', en: 'Claude Changelog (claude.com)' },
+    url: 'https://claude.com/changelog',
   },
   claudeAiModelSettings: {
     label: {

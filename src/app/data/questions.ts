@@ -158,11 +158,11 @@ const UI: Question[] = [
     correct: 'Opus 5.5',
     wrong: ['Fable 5.5', 'Sonnet 5.5', 'Mythos 5.5'],
     explanation: {
-      ja: '2026年9月22日のリリースノートに "the first model in our new Claude 5.5 family" と書かれています。Sonnet 5.5 はその6日後の9月28日に公開されました。',
-      en: 'The release notes of September 22, 2026 call it "the first model in our new Claude 5.5 family". Sonnet 5.5 followed six days later, on September 28.',
+      ja: '2026年9月22日の発表記事に "the first model in our new Claude 5.5 family" と書かれています。Sonnet 5.5 はその6日後の9月28日に公開されました。',
+      en: 'The announcement of September 22, 2026 calls it "the first model in our new Claude 5.5 family". Sonnet 5.5 followed six days later, on September 28.',
     },
     docs: [mp('opus-5-5'), N.opus55],
-    sources: [D.claudeAiReleaseNotes],
+    sources: [N.opus55],
   },
   {
     id: 'U9',
@@ -301,31 +301,11 @@ const UI: Question[] = [
     correct: 'Claude Design',
     wrong: ['Claude Code', 'Artifacts', 'Projects'],
     explanation: {
-      ja: '2026年4月17日のリリースノートに "With Opus 4.7, we also launched Claude Design" とあります。',
-      en: 'The release notes of April 17, 2026 say "With Opus 4.7, we also launched Claude Design".',
+      ja: '2026年4月17日の発表記事に "Claude Design is powered by our most capable vision model, Claude Opus 4.7" とあります。',
+      en: 'The announcement of April 17, 2026 says "Claude Design is powered by our most capable vision model, Claude Opus 4.7".',
     },
     docs: [mp('opus-4-7'), N.opus47],
-    sources: [D.claudeAiReleaseNotes],
-  },
-  {
-    id: 'U17',
-    mode: 'ui',
-    question: {
-      ja: 'Opus 4 と Opus 4.1 が claude.ai のモデル選択から外されたのはいつ？',
-      en: 'When were Opus 4 and Opus 4.1 removed from the model selector on claude.ai?',
-    },
-    correct: { ja: '2026年1月', en: 'January 2026' },
-    wrong: [
-      { ja: '2025年8月', en: 'August 2025' },
-      { ja: '2026年6月', en: 'June 2026' },
-      { ja: '外されていない', en: "They haven't been removed" },
-    ],
-    explanation: {
-      ja: '2026年1月16日のリリースノートで、モデル選択と Claude Code から外されたと告知されています。',
-      en: 'The release notes of January 16, 2026 announced their removal from the model selector and Claude Code.',
-    },
-    docs: [N.opus41],
-    sources: [D.claudeAiReleaseNotes],
+    sources: [N.claudeDesign],
   },
   {
     id: 'U18',
@@ -345,7 +325,7 @@ const UI: Question[] = [
       en: 'Access was paused on June 12, 2026 and resumed on July 1.',
     },
     docs: [mp('fable-5'), N.fable5, N.fable5Redeploy],
-    sources: [D.claudeAiReleaseNotes],
+    sources: [N.fable5Redeploy],
   },
   {
     id: 'U19',
@@ -397,11 +377,11 @@ const UI: Question[] = [
       { ja: '無料になった', en: 'Free' },
     ],
     explanation: {
-      ja: '100万トークンあたり、Opus 5 は入力 $5／出力 $25、Opus 5.5 は $4／$20 です。リリースノートでは「Opus 5 より 40% 安く動く」と書かれています。',
-      en: 'Per million tokens, Opus 5 costs $5 input / $25 output and Opus 5.5 costs $4 / $20. The release notes describe it as running 40% cheaper than Opus 5.',
+      ja: '100万トークンあたり、Opus 5 は入力 $5／出力 $25、Opus 5.5 は $4／$20 です。発表記事では「Opus 5 より 40% 安く動く」と書かれています。',
+      en: 'Per million tokens, Opus 5 costs $5 input / $25 output and Opus 5.5 costs $4 / $20. The announcement describes it as running 40% cheaper than Opus 5.',
     },
     docs: [mp('opus-5-5'), mp('opus-5')],
-    sources: [D.pricing, D.claudeAiReleaseNotes],
+    sources: [D.pricing, N.opus55],
   },
   {
     id: 'U22',

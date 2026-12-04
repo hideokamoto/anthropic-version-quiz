@@ -54,7 +54,7 @@ describe('question data', () => {
       expect(q.sources.length).toBeGreaterThan(0);
       for (const link of [...q.docs, ...q.sources]) {
         expect(link.url).toMatch(
-          /^https:\/\/(platform\.claude\.com|support\.claude\.com|www\.anthropic\.com)\//,
+          /^https:\/\/(platform\.claude\.com|support\.claude\.com|claude\.com|www\.anthropic\.com)\//,
         );
         expectTranslated(link.label);
       }

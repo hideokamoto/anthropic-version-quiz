@@ -106,7 +106,7 @@ export const NEWS_LINKS = {
 
 /** Reference pages used as evidence for answers. */
 export const DOC_LINKS = {
-  overview: { label: 'Models overview', url: `${DOCS}/about-claude/models/overview` },
+  overview: { label: 'Models overview', url: `${DOCS}/models/overview` },
   deprecations: { label: 'Model deprecations', url: `${DOCS}/about-claude/model-deprecations` },
   modelIds: {
     label: 'Model IDs and versioning',

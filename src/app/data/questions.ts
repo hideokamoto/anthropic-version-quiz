@@ -17,7 +17,7 @@ export interface Question {
 }
 
 /** Date the facts below were checked against the linked pages. */
-export const VERIFIED_AT = '2026-09-29';
+export const VERIFIED_AT = '2026-12-04';
 
 const UI: Question[] = [
   {
@@ -93,7 +93,7 @@ const UI: Question[] = [
       ja: 'Sonnet 4.5（2025/9/29）→ Haiku 4.5（10/15）→ Opus 4.5（11/24）の順です。',
       en: 'The order was Sonnet 4.5 (Sep 29, 2025) → Haiku 4.5 (Oct 15) → Opus 4.5 (Nov 24).',
     },
-    docs: [mp('sonnet-4-5'), mp('haiku-4-5'), mp('opus-4-5')],
+    docs: [N.sonnet45, mp('haiku-4-5'), mp('opus-4-5')],
     sources: [D.releaseNotes],
   },
   {
@@ -113,7 +113,7 @@ const UI: Question[] = [
       ja: 'Opus 4.6 が2026年2月5日、Sonnet 4.6 が2月17日です。Haiku 4.6 はありません。',
       en: 'Opus 4.6 came out on February 5, 2026 and Sonnet 4.6 on February 17. There is no Haiku 4.6.',
     },
-    docs: [mp('opus-4-6'), mp('sonnet-4-6'), D.whatsNew46],
+    docs: [mp('opus-4-6'), mp('sonnet-4-6'), N.opus46, N.sonnet46],
     sources: [D.releaseNotes],
   },
   {
@@ -158,11 +158,11 @@ const UI: Question[] = [
     correct: 'Opus 5.5',
     wrong: ['Fable 5.5', 'Sonnet 5.5', 'Mythos 5.5'],
     explanation: {
-      ja: '2026年9月22日のリリースノートに "the first model in our new Claude 5.5 family" と書かれています。Sonnet 5.5 はその6日後の9月28日に公開されました。',
-      en: 'The release notes of September 22, 2026 call it "the first model in our new Claude 5.5 family". Sonnet 5.5 followed six days later, on September 28.',
+      ja: '2026年9月22日の発表記事に "the first model in our new Claude 5.5 family" と書かれています。Sonnet 5.5 はその6日後の9月28日に公開されました。',
+      en: 'The announcement of September 22, 2026 calls it "the first model in our new Claude 5.5 family". Sonnet 5.5 followed six days later, on September 28.',
     },
     docs: [mp('opus-5-5'), N.opus55],
-    sources: [D.claudeAiReleaseNotes],
+    sources: [N.opus55],
   },
   {
     id: 'U9',
@@ -295,37 +295,17 @@ const UI: Question[] = [
     id: 'U16',
     mode: 'ui',
     question: {
-      ja: 'Claude Opus 4.7 と一緒に登場した新機能は？',
-      en: 'Which new feature launched together with Claude Opus 4.7?',
+      ja: 'Claude Opus 4.7 を搭載して登場した新機能は？',
+      en: 'Which new feature launched powered by Claude Opus 4.7?',
     },
     correct: 'Claude Design',
     wrong: ['Claude Code', 'Artifacts', 'Projects'],
     explanation: {
-      ja: '2026年4月17日のリリースノートに "With Opus 4.7, we also launched Claude Design" とあります。',
-      en: 'The release notes of April 17, 2026 say "With Opus 4.7, we also launched Claude Design".',
+      ja: '2026年4月17日の発表記事に "Claude Design is powered by our most capable vision model, Claude Opus 4.7" とあります。',
+      en: 'The announcement of April 17, 2026 says "Claude Design is powered by our most capable vision model, Claude Opus 4.7".',
     },
     docs: [mp('opus-4-7'), N.opus47],
-    sources: [D.claudeAiReleaseNotes],
-  },
-  {
-    id: 'U17',
-    mode: 'ui',
-    question: {
-      ja: 'Opus 4 と Opus 4.1 が claude.ai のモデル選択から外されたのはいつ？',
-      en: 'When were Opus 4 and Opus 4.1 removed from the model selector on claude.ai?',
-    },
-    correct: { ja: '2026年1月', en: 'January 2026' },
-    wrong: [
-      { ja: '2025年8月', en: 'August 2025' },
-      { ja: '2026年6月', en: 'June 2026' },
-      { ja: '外されていない', en: "They haven't been removed" },
-    ],
-    explanation: {
-      ja: '2026年1月16日のリリースノートで、モデル選択と Claude Code から外されたと告知されています。',
-      en: 'The release notes of January 16, 2026 announced their removal from the model selector and Claude Code.',
-    },
-    docs: [N.opus41],
-    sources: [D.claudeAiReleaseNotes],
+    sources: [N.claudeDesign],
   },
   {
     id: 'U18',
@@ -345,7 +325,7 @@ const UI: Question[] = [
       en: 'Access was paused on June 12, 2026 and resumed on July 1.',
     },
     docs: [mp('fable-5'), N.fable5, N.fable5Redeploy],
-    sources: [D.claudeAiReleaseNotes],
+    sources: [N.fable5Redeploy],
   },
   {
     id: 'U19',
@@ -357,8 +337,8 @@ const UI: Question[] = [
     correct: 'Opus 5.5',
     wrong: ['Sonnet 4.6', 'Opus 4.6', 'Opus 4.7'],
     explanation: {
-      ja: 'ヘルプセンターに、Opus 5.5・Fable 5.1・Opus 5 は Thinking をオフにできないと書かれています。',
-      en: "The Help Center says Thinking can't be turned off for Opus 5.5, Fable 5.1 and Opus 5.",
+      ja: 'ヘルプセンターに、Fable 5.2・Haiku 5.5・Sonnet 5.5・Opus 5.5・Fable 5.1・Opus 5 は Thinking をオフにできないと書かれています。',
+      en: "The Help Center says Thinking can't be turned off for Fable 5.2, Haiku 5.5, Sonnet 5.5, Opus 5.5, Fable 5.1 and Opus 5.",
     },
     docs: [mp('opus-5-5'), D.thinking],
     sources: [D.claudeAiModelSettings],
@@ -397,11 +377,11 @@ const UI: Question[] = [
       { ja: '無料になった', en: 'Free' },
     ],
     explanation: {
-      ja: '100万トークンあたり、Opus 5 は入力 $5／出力 $25、Opus 5.5 は $4／$20 です。リリースノートでは「Opus 5 より 40% 安く動く」と書かれています。',
-      en: 'Per million tokens, Opus 5 costs $5 input / $25 output and Opus 5.5 costs $4 / $20. The release notes describe it as running 40% cheaper than Opus 5.',
+      ja: '100万トークンあたり、Opus 5 は入力 $5／出力 $25、Opus 5.5 は $4／$20 です。発表記事では「Opus 5 より 40% 安く動く」と書かれています。',
+      en: 'Per million tokens, Opus 5 costs $5 input / $25 output and Opus 5.5 costs $4 / $20. The announcement describes it as running 40% cheaper than Opus 5.',
     },
     docs: [mp('opus-5-5'), mp('opus-5')],
-    sources: [D.pricing, D.claudeAiReleaseNotes],
+    sources: [D.pricing, N.opus55],
   },
   {
     id: 'U22',
@@ -443,8 +423,8 @@ const UI: Question[] = [
       ja: 'Fable 5 にはリクエストを断ることがある安全分類器が入っています。Mythos 5 には入っておらず、Project Glasswing 参加者だけに限定提供されています。',
       en: "Fable 5 includes safety classifiers that may decline requests. Mythos 5 doesn't, and is available only to Project Glasswing participants.",
     },
-    docs: [mp('fable-5'), D.fable5Intro, N.glasswing],
-    sources: [D.fable5Intro],
+    docs: [mp('fable-5'), N.fable5, N.glasswing],
+    sources: [N.fable5],
   },
   {
     id: 'U24',
@@ -466,14 +446,14 @@ const UI: Question[] = [
     id: 'U25',
     mode: 'ui',
     question: {
-      ja: '現行ラインナップで、コンテキストウィンドウが 1M トークンではないモデルは？',
-      en: 'In the current lineup, which model does not have a 1M-token context window?',
+      ja: '2026年9月時点の最新ラインナップで、コンテキストウィンドウが 1M トークンではないモデルは？',
+      en: 'In the latest lineup as of September 2026, which model does not have a 1M-token context window?',
     },
     correct: 'Haiku 4.5',
     wrong: ['Sonnet 5.5', 'Opus 5.5', 'Fable 5.1'],
     explanation: {
-      ja: 'Haiku 4.5 だけ 200K トークンです。',
-      en: 'Only Haiku 4.5 has 200K tokens.',
+      ja: 'Haiku 4.5 だけ 200K トークンです。2026年10月7日に出た Haiku 5.5 は 1M トークンになりました。',
+      en: 'Only Haiku 4.5 has 200K tokens. Haiku 5.5, released on October 7, 2026, has 1M tokens.',
     },
     docs: [mp('haiku-4-5'), D.contextWindows],
     sources: [D.overview],
@@ -488,11 +468,63 @@ const UI: Question[] = [
     correct: 'Sonnet 5.5',
     wrong: ['Fable 5.5', 'Haiku 5.5', 'Mythos 5.5'],
     explanation: {
-      ja: 'Opus 5.5 が2026年9月22日、Sonnet 5.5 が9月28日です。Sonnet 5.5 の料金は Sonnet 5 と同じ、100万トークンあたり入力 $2／出力 $10 です。',
-      en: 'Opus 5.5 came out on September 22, 2026 and Sonnet 5.5 on September 28. Sonnet 5.5 is priced the same as Sonnet 5: $2 input / $10 output per million tokens.',
+      ja: 'Opus 5.5 が2026年9月22日、Sonnet 5.5 が9月28日です。Sonnet 5.5 の料金は Sonnet 5 と同じ、100万トークンあたり入力 $2／出力 $10 です。Haiku 5.5 は3番目で、10月7日に公開されました。',
+      en: 'Opus 5.5 came out on September 22, 2026 and Sonnet 5.5 on September 28. Sonnet 5.5 is priced the same as Sonnet 5: $2 input / $10 output per million tokens. Haiku 5.5 came third, on October 7.',
     },
     docs: [mp('sonnet-5-5'), N.sonnet55, D.whatsNewSonnet55],
     sources: [D.releaseNotes, mp('sonnet-5-5')],
+  },
+  {
+    id: 'U27',
+    mode: 'ui',
+    question: {
+      ja: '数列で「5.5」の次に登場した新しい番号は？',
+      en: 'Which new number came after “5.5” in the sequence?',
+    },
+    correct: '5.2',
+    wrong: ['5.6', '6', '5.7'],
+    explanation: {
+      ja: '2026年11月9日に Fable 5.2 と Mythos 5.2 が公開されました。9月の「5.5」のあとに、番号が「5.2」へ戻っています。',
+      en: 'Fable 5.2 and Mythos 5.2 were released on November 9, 2026. After “5.5” in September, the number went back to “5.2”.',
+    },
+    docs: [mp('fable-5-2'), N.fable52],
+    sources: [D.releaseNotes, D.deprecations],
+  },
+  {
+    id: 'U28',
+    mode: 'ui',
+    question: {
+      ja: '「5.5」を名乗った3番目のモデルは？',
+      en: 'Which was the third model to carry “5.5”?',
+    },
+    correct: 'Haiku 5.5',
+    wrong: ['Fable 5.5', 'Mythos 5.5', 'Opus 5.5'],
+    explanation: {
+      ja: 'Opus 5.5（2026年9月22日）、Sonnet 5.5（9月28日）に続いて、Haiku 5.5 が10月7日に公開されました。',
+      en: 'After Opus 5.5 (September 22, 2026) and Sonnet 5.5 (September 28), Haiku 5.5 was released on October 7.',
+    },
+    docs: [mp('haiku-5-5'), N.haiku55],
+    sources: [D.releaseNotes],
+  },
+  {
+    id: 'U29',
+    mode: 'ui',
+    question: {
+      ja: 'Fable 5.2 の料金は、Fable 5.1 と比べてどうなった？',
+      en: "How does Fable 5.2's price compare with Fable 5.1?",
+    },
+    correct: { ja: '安くなった', en: 'Cheaper' },
+    wrong: [
+      { ja: '変わらない', en: 'The same' },
+      { ja: '高くなった', en: 'More expensive' },
+      { ja: '無料になった', en: 'Free' },
+    ],
+    explanation: {
+      ja: '100万トークンあたり、Fable 5.1 は入力 $10／出力 $50、Fable 5.2 は $8／$40 です。',
+      en: 'Per million tokens, Fable 5.1 costs $10 input / $50 output and Fable 5.2 costs $8 / $40.',
+    },
+    docs: [mp('fable-5-2'), mp('fable-5-1')],
+    sources: [D.pricing, D.overview],
   },
 ];
 
@@ -558,7 +590,7 @@ const API: Question[] = [
       ja: '"Starting with the Claude 4.6 generation, model IDs use a dateless format" と書かれています。',
       en: 'The docs say "Starting with the Claude 4.6 generation, model IDs use a dateless format".',
     },
-    docs: [D.whatsNew46, mp('opus-4-6')],
+    docs: [mp('opus-4-6'), N.opus46],
     sources: [D.modelIds],
   },
   {
@@ -584,7 +616,7 @@ const API: Question[] = [
   {
     id: 'A6',
     mode: 'api',
-    question: { ja: 'claude-sonnet-4-5 は何？', en: 'What is claude-sonnet-4-5?' },
+    question: { ja: 'claude-haiku-4-5 は何？', en: 'What is claude-haiku-4-5?' },
     correct: { ja: '日付付き ID を指すエイリアス', en: 'An alias for a dated ID' },
     wrong: [
       { ja: '固定されたスナップショット', en: 'A pinned snapshot' },
@@ -592,24 +624,24 @@ const API: Question[] = [
       { ja: '廃止済みの ID', en: 'A retired ID' },
     ],
     explanation: {
-      ja: '4.6 より前のモデルでは、日付なしの表記は日付付き ID（claude-sonnet-4-5-20250929）を指すエイリアスです。',
-      en: 'For models before 4.6, the dateless form is an alias for a dated ID (claude-sonnet-4-5-20250929).',
+      ja: '4.6 より前のモデルでは、日付なしの表記は日付付き ID（claude-haiku-4-5-20251001）を指すエイリアスです。',
+      en: 'For models before 4.6, the dateless form is an alias for a dated ID (claude-haiku-4-5-20251001).',
     },
-    docs: [mp('sonnet-4-5')],
+    docs: [mp('haiku-4-5')],
     sources: [D.modelIds, D.overview],
   },
   {
     id: 'A7',
     mode: 'api',
     question: {
-      ja: '現行ラインナップ4モデルのうち、モデル ID に日付が入っているのは？',
-      en: 'Of the four models in the current lineup, which one has a date in its model ID?',
+      ja: '2026年9月時点の最新ラインナップ4モデルのうち、モデル ID に日付が入っているのは？',
+      en: 'Of the four models in the latest lineup as of September 2026, which one has a date in its model ID?',
     },
     correct: 'Haiku 4.5',
     wrong: ['Sonnet 5.5', 'Opus 5.5', 'Fable 5.1'],
     explanation: {
-      ja: 'Haiku 4.5 の ID は claude-haiku-4-5-20251001 です。',
-      en: "Haiku 4.5's ID is claude-haiku-4-5-20251001.",
+      ja: 'Haiku 4.5 の ID は claude-haiku-4-5-20251001 です。2026年12月時点の最新ラインナップ（Fable 5.2・Opus 5.5・Sonnet 5.5・Haiku 5.5）は、4つとも日付なしの ID です。',
+      en: "Haiku 4.5's ID is claude-haiku-4-5-20251001. The latest lineup as of December 2026 (Fable 5.2, Opus 5.5, Sonnet 5.5, Haiku 5.5) uses dateless IDs only.",
     },
     docs: [mp('haiku-4-5')],
     sources: [D.overview],
@@ -789,7 +821,7 @@ const API: Question[] = [
       ja: 'temperature・top_p・top_k は Opus 4.7 以降で非推奨です。',
       en: 'temperature, top_p and top_k are deprecated from Opus 4.7 onward.',
     },
-    docs: [mp('opus-4-7'), D.whatsNew47],
+    docs: [mp('opus-4-7'), N.opus47],
     sources: [D.deprecations],
   },
   {
@@ -809,7 +841,7 @@ const API: Question[] = [
       ja: '手動の extended thinking は Sonnet 4.6 で非推奨になり、Sonnet 5 で削除されました。',
       en: 'Manual extended thinking was deprecated in Sonnet 4.6 and removed in Sonnet 5.',
     },
-    docs: [mp('sonnet-5'), D.whatsNewSonnet5, D.thinking],
+    docs: [mp('sonnet-5'), D.thinking],
     sources: [D.releaseNotes],
   },
   {
@@ -821,7 +853,10 @@ const API: Question[] = [
     },
     correct: 'Opus 5.5',
     wrong: ['Fable 5.1', 'Sonnet 5.5', 'Opus 5'],
-    explanation: { ja: 'ほかの3つの既定値は high です。', en: 'The other three default to high.' },
+    explanation: {
+      ja: 'ほかの3つの既定値は high です。2026年10月に出た Haiku 5.5 も medium が既定値です。',
+      en: 'The other three default to high. Haiku 5.5, released in October 2026, also defaults to medium.',
+    },
     docs: [mp('opus-5-5'), D.effort],
     sources: [D.overview, mp('opus-5')],
   },
@@ -838,19 +873,22 @@ const API: Question[] = [
       ja: 'Fable 5 と Mythos 5 も Opus 4.7 と同じトークナイザーを使っています。',
       en: 'Fable 5 and Mythos 5 also use the same tokenizer as Opus 4.7.',
     },
-    docs: [mp('opus-4-7'), D.whatsNew47],
+    docs: [mp('opus-4-7'), N.opus47],
     sources: [D.releaseNotes, D.overview],
   },
   {
     id: 'A22',
     mode: 'api',
     question: {
-      ja: '現行ラインナップで、最大出力（同期 API）が 64K トークンのモデルは？',
-      en: 'In the current lineup, which model has a max output (synchronous API) of 64K tokens?',
+      ja: '2026年9月時点の最新ラインナップで、最大出力（同期 API）が 64K トークンのモデルは？',
+      en: 'In the latest lineup as of September 2026, which model has a max output (synchronous API) of 64K tokens?',
     },
     correct: 'Haiku 4.5',
     wrong: ['Sonnet 5.5', 'Opus 5.5', 'Fable 5.1'],
-    explanation: { ja: 'ほかの3つは 128K トークンです。', en: 'The other three have 128K tokens.' },
+    explanation: {
+      ja: 'ほかの3つは 128K トークンです。後継の Haiku 5.5 も 128K トークンになりました。',
+      en: 'The other three have 128K tokens. Its successor, Haiku 5.5, also has 128K tokens.',
+    },
     docs: [mp('haiku-4-5')],
     sources: [D.overview],
   },
@@ -858,14 +896,14 @@ const API: Question[] = [
     id: 'A23',
     mode: 'api',
     question: {
-      ja: 'プロンプトキャッシュの読み出し料金が、基本の入力料金の 2.5% になるモデルは？',
-      en: 'For which models do prompt cache reads cost 2.5% of the base input price?',
+      ja: '次のうち、プロンプトキャッシュの読み出し料金が基本の入力料金の 2.5% になるモデルは？',
+      en: 'Which of these do prompt cache reads cost 2.5% of the base input price for?',
     },
     correct: { ja: 'Fable 5.1 と Mythos 5.1', en: 'Fable 5.1 and Mythos 5.1' },
     wrong: ['Opus 5.5', 'Haiku 4.5', { ja: '全モデル', en: 'All models' }],
     explanation: {
-      ja: '通常は 10%、Opus 5.5 は 5% です。',
-      en: "It's normally 10%, and 5% for Opus 5.5.",
+      ja: '通常は 10%、Opus 5.5 は 5% です。後継の Fable 5.2 も 2.5% です。',
+      en: "It's normally 10%, and 5% for Opus 5.5. Its successor, Fable 5.2, is also 2.5%.",
     },
     docs: [mp('fable-5-1'), D.promptCaching],
     sources: [D.overview],
@@ -903,8 +941,8 @@ const API: Question[] = [
     correct: 'claude-opus-4-1-20250805',
     wrong: ['claude-opus-4-5-20251101', 'claude-sonnet-4-5-20250929', 'claude-haiku-4-5-20251001'],
     explanation: {
-      ja: 'Opus 4.1 は2026年8月5日に廃止されました。ほかの3つはまだ使えます。',
-      en: 'Opus 4.1 was retired on August 5, 2026. The other three are still available.',
+      ja: 'Opus 4.1 は2026年8月5日に廃止されました。ほかの3つは9月時点ではまだ使えました。その後、Sonnet 4.5 は2026年11月30日に Claude API で廃止され、Opus 4.5 も2027年1月22日に廃止予定です。',
+      en: 'Opus 4.1 was retired on August 5, 2026. The other three were still available in September. Since then, Sonnet 4.5 was retired on the Claude API on November 30, 2026, and Opus 4.5 is scheduled for retirement on January 22, 2027.',
     },
     docs: [N.opus41],
     sources: [D.deprecations],
@@ -928,6 +966,65 @@ const API: Question[] = [
     },
     docs: [mp('sonnet-5-5'), D.whatsNewSonnet55, D.thinking],
     sources: [mp('sonnet-5-5')],
+  },
+  {
+    id: 'A27',
+    mode: 'api',
+    question: {
+      ja: 'Models overview の表に載っている、Fable 5.2 の Amazon Bedrock でのモデル ID は？',
+      en: "In the Models overview table, what is Fable 5.2's model ID on Amazon Bedrock?",
+    },
+    correct: 'global.anthropic.claude-fable-5-2',
+    wrong: [
+      'anthropic.claude-fable-5-2-v1:0',
+      'claude-fable-5-2@bedrock',
+      'bedrock.claude-fable-5-2',
+    ],
+    explanation: {
+      ja: 'Fable 5.2 は global. 付きの ID だけが載っています。同じ表で Opus 5.5 は anthropic.claude-opus-5-5 です。',
+      en: 'Only the global.-prefixed ID is listed for Fable 5.2. In the same table, Opus 5.5 is anthropic.claude-opus-5-5.',
+    },
+    docs: [mp('fable-5-2'), D.bedrockLegacy],
+    sources: [D.overview],
+  },
+  {
+    id: 'A28',
+    mode: 'api',
+    question: {
+      ja: 'Haiku 5.5 の API 料金の特徴は？',
+      en: "What's distinctive about Haiku 5.5's API pricing?",
+    },
+    correct: {
+      ja: 'プロンプトが10万トークンを超えると単価が上がる',
+      en: 'The rate goes up for prompts over 100,000 tokens',
+    },
+    wrong: [
+      { ja: 'Haiku 4.5 と同じ入力 $1／出力 $5', en: 'Same as Haiku 4.5: $1 input / $5 output' },
+      { ja: 'Batch API の割引がない', en: 'No Batch API discount' },
+      { ja: 'プロンプトキャッシュが使えない', en: "Prompt caching isn't available" },
+    ],
+    explanation: {
+      ja: '100万トークンあたり、10万トークン以下のプロンプトは入力 $0.10／出力 $0.50、それを超えると $0.50／$2.50 です。Batch API の 50% 割引とキャッシュ料金もあります。',
+      en: 'Per million tokens, prompts up to 100,000 tokens cost $0.10 input / $0.50 output, and longer ones cost $0.50 / $2.50. The 50% Batch API discount and cache pricing also apply.',
+    },
+    docs: [mp('haiku-5-5'), N.haiku55],
+    sources: [D.pricing, D.releaseNotes],
+  },
+  {
+    id: 'A29',
+    mode: 'api',
+    question: {
+      ja: 'Opus 5.5 のほかに、API の effort の既定値が medium のモデルは？',
+      en: 'Besides Opus 5.5, which model defaults to medium effort in the API?',
+    },
+    correct: 'Haiku 5.5',
+    wrong: ['Fable 5.2', 'Sonnet 5.5', 'Opus 5'],
+    explanation: {
+      ja: 'Effort のドキュメントに "Claude Opus 5.5 and Claude Haiku 5.5 default to medium" とあります。ほかの3つは high です。',
+      en: 'The Effort docs say "Claude Opus 5.5 and Claude Haiku 5.5 default to medium". The other three default to high.',
+    },
+    docs: [mp('haiku-5-5'), D.effort],
+    sources: [D.effort, D.overview],
   },
 ];
 

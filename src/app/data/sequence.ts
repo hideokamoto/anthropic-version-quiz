@@ -8,7 +8,7 @@ export interface SequenceTerm {
   links: Link[];
 }
 
-/** The "Anthropic sequence" as listed in the original post, with the models behind each term. */
+/** The "Anthropic sequence" from the original post, extended with later releases, with the models behind each term. */
 export const SEQUENCE: readonly SequenceTerm[] = [
   {
     term: '3',
@@ -50,7 +50,7 @@ export const SEQUENCE: readonly SequenceTerm[] = [
     term: '4.5',
     models: 'Claude Sonnet 4.5 / Haiku 4.5 / Opus 4.5',
     date: { ja: '2025年9月〜11月', en: 'Sep–Nov 2025' },
-    links: [mp('sonnet-4-5'), mp('haiku-4-5'), mp('opus-4-5')],
+    links: [N.sonnet45, mp('haiku-4-5'), mp('opus-4-5')],
   },
   {
     term: '4.6',
@@ -84,8 +84,14 @@ export const SEQUENCE: readonly SequenceTerm[] = [
   },
   {
     term: '5.5',
-    models: 'Claude Opus 5.5 / Sonnet 5.5',
-    date: { ja: '2026年9月', en: 'Sep 2026' },
-    links: [mp('opus-5-5'), mp('sonnet-5-5')],
+    models: 'Claude Opus 5.5 / Sonnet 5.5 / Haiku 5.5',
+    date: { ja: '2026年9月〜10月', en: 'Sep–Oct 2026' },
+    links: [mp('opus-5-5'), mp('sonnet-5-5'), mp('haiku-5-5')],
+  },
+  {
+    term: '5.2',
+    models: 'Claude Fable 5.2 / Mythos 5.2',
+    date: { ja: '2026年11月', en: 'Nov 2026' },
+    links: [mp('fable-5-2'), mp('mythos-5-2'), N.fable52],
   },
 ];

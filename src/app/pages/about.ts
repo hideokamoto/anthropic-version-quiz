@@ -28,14 +28,14 @@ const M = {
     @if (i18n.lang() === 'ja') {
       <h2>Anthropic数列とは</h2>
       <p>
-        Claude のバージョン番号を 3, 3.5, 3.5v2, 3.7, 4, 4.1, 4.5, 4.6, 4.7, 4.8, 5, 5.1, 5.5
+        Claude のバージョン番号を 3, 3.5, 3.5v2, 3.7, 4, 4.1, 4.5, 4.6, 4.7, 4.8, 5, 5.1, 5.5, 5.2
         と並べた「数列」で、各項に当たるモデルは次のとおりです。
       </p>
     } @else {
       <h2>What is the Anthropic Sequence?</h2>
       <p>
         It is the “sequence” of Claude version numbers: 3, 3.5, 3.5v2, 3.7, 4, 4.1, 4.5, 4.6, 4.7,
-        4.8, 5, 5.1, 5.5. The models behind each term are listed below.
+        4.8, 5, 5.1, 5.5, 5.2. The models behind each term are listed below.
       </p>
     }
     <div class="table-wrap">

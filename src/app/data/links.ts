@@ -9,8 +9,9 @@ const DOCS = 'https://platform.claude.com/docs/en';
 const NEWS = 'https://www.anthropic.com/news';
 const SUPPORT = 'https://support.claude.com/en/articles';
 
-/** Model pages confirmed to exist on platform.claude.com (2026-09-29). */
+/** Model pages confirmed to exist on platform.claude.com (2026-12-04). */
 type ModelSlug =
+  | 'fable-5-2'
   | 'fable-5-1'
   | 'mythos-5-1'
   | 'fable-5'
@@ -23,10 +24,11 @@ type ModelSlug =
   | 'sonnet-5-5'
   | 'sonnet-5'
   | 'sonnet-4-6'
-  | 'sonnet-4-5'
+  | 'haiku-5-5'
   | 'haiku-4-5';
 
 const MODEL_NAMES: Record<ModelSlug, string> = {
+  'fable-5-2': 'Claude Fable 5.2',
   'fable-5-1': 'Claude Fable 5.1',
   'mythos-5-1': 'Claude Mythos 5.1',
   'fable-5': 'Claude Fable 5',
@@ -39,7 +41,7 @@ const MODEL_NAMES: Record<ModelSlug, string> = {
   'sonnet-5-5': 'Claude Sonnet 5.5',
   'sonnet-5': 'Claude Sonnet 5',
   'sonnet-4-6': 'Claude Sonnet 4.6',
-  'sonnet-4-5': 'Claude Sonnet 4.5',
+  'haiku-5-5': 'Claude Haiku 5.5',
   'haiku-4-5': 'Claude Haiku 4.5',
 };
 
@@ -91,6 +93,14 @@ export const NEWS_LINKS = {
     label: 'Introducing Claude Opus 5.5',
     url: 'https://www.anthropic.com/claude-opus-5-5',
   },
+  haiku55: {
+    label: 'Introducing Claude Haiku 5.5',
+    url: 'https://www.anthropic.com/claude-haiku-5-5',
+  },
+  fable52: {
+    label: 'Introducing Claude Fable 5.2 and Claude Mythos 5.2',
+    url: 'https://www.anthropic.com/claude-fable-and-mythos-5-2',
+  },
   glasswing: { label: 'Project Glasswing', url: 'https://www.anthropic.com/glasswing' },
 } satisfies Record<string, Link>;
 
@@ -107,25 +117,6 @@ export const DOC_LINKS = {
     url: `${DOCS}/release-notes/overview`,
   },
   pricing: { label: 'Pricing', url: `${DOCS}/about-claude/pricing` },
-  fable5Intro: {
-    label: {
-      ja: 'Introducing Claude Fable 5 and Claude Mythos 5（ドキュメント）',
-      en: 'Introducing Claude Fable 5 and Claude Mythos 5 (docs)',
-    },
-    url: `${DOCS}/models/fable-5/introducing-claude-fable-5-and-claude-mythos-5`,
-  },
-  whatsNew46: {
-    label: "What's new in Claude 4.6",
-    url: `${DOCS}/about-claude/models/whats-new-claude-4-6`,
-  },
-  whatsNew47: {
-    label: "What's new in Claude Opus 4.7",
-    url: `${DOCS}/about-claude/models/whats-new-claude-4-7`,
-  },
-  whatsNewSonnet5: {
-    label: "What's new in Claude Sonnet 5",
-    url: `${DOCS}/models/sonnet-5/whats-new-sonnet-5`,
-  },
   whatsNewOpus55: {
     label: "What's new in Claude Opus 5.5",
     url: `${DOCS}/models/opus-5-5/whats-new-opus-5-5`,
@@ -135,14 +126,17 @@ export const DOC_LINKS = {
     url: `${DOCS}/models/sonnet-5-5/whats-new-sonnet-5-5`,
   },
   bedrock: {
-    label: 'Claude in Amazon Bedrock',
+    label: 'Claude in Amazon Bedrock (bedrock-mantle)',
     url: `${DOCS}/build-with-claude/claude-in-amazon-bedrock`,
   },
   bedrockLegacy: {
-    label: 'Claude on Amazon Bedrock (Opus 4.6 and earlier)',
+    label: 'Claude on Amazon Bedrock (bedrock-runtime)',
     url: `${DOCS}/build-with-claude/claude-on-amazon-bedrock-legacy`,
   },
-  vertex: { label: 'Claude on Google Cloud', url: `${DOCS}/build-with-claude/claude-on-vertex-ai` },
+  vertex: {
+    label: 'Claude Models on Google Cloud (Google managed)',
+    url: `${DOCS}/build-with-claude/claude-models-on-google-cloud/google-managed`,
+  },
   thinking: { label: 'Thinking', url: `${DOCS}/build-with-claude/thinking` },
   effort: { label: 'Effort', url: `${DOCS}/build-with-claude/effort` },
   promptCaching: { label: 'Prompt caching', url: `${DOCS}/build-with-claude/prompt-caching` },

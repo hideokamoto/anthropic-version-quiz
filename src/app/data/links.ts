@@ -12,6 +12,7 @@ const SUPPORT = 'https://support.claude.com/en/articles';
 /** Model pages confirmed to exist on platform.claude.com (2026-12-04). */
 type ModelSlug =
   | 'fable-5-2'
+  | 'mythos-5-2'
   | 'fable-5-1'
   | 'mythos-5-1'
   | 'fable-5'
@@ -29,6 +30,7 @@ type ModelSlug =
 
 const MODEL_NAMES: Record<ModelSlug, string> = {
   'fable-5-2': 'Claude Fable 5.2',
+  'mythos-5-2': 'Claude Mythos 5.2',
   'fable-5-1': 'Claude Fable 5.1',
   'mythos-5-1': 'Claude Mythos 5.1',
   'fable-5': 'Claude Fable 5',

@@ -295,8 +295,8 @@ const UI: Question[] = [
     id: 'U16',
     mode: 'ui',
     question: {
-      ja: 'Claude Opus 4.7 と一緒に登場した新機能は？',
-      en: 'Which new feature launched together with Claude Opus 4.7?',
+      ja: 'Claude Opus 4.7 を搭載して登場した新機能は？',
+      en: 'Which new feature launched powered by Claude Opus 4.7?',
     },
     correct: 'Claude Design',
     wrong: ['Claude Code', 'Artifacts', 'Projects'],

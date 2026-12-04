@@ -92,6 +92,6 @@ export const SEQUENCE: readonly SequenceTerm[] = [
     term: '5.2',
     models: 'Claude Fable 5.2 / Mythos 5.2',
     date: { ja: '2026年11月', en: 'Nov 2026' },
-    links: [mp('fable-5-2'), N.fable52],
+    links: [mp('fable-5-2'), mp('mythos-5-2'), N.fable52],
   },
 ];

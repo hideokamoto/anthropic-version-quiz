@@ -1,37 +1,39 @@
-h2 {
-  font-size: 1.2rem;
-  margin: 1.75rem 0 0.5rem;
-}
-.table-wrap {
-  overflow-x: auto;
-}
-table {
-  border-collapse: collapse;
-  width: 100%;
-  font-size: 0.9rem;
-}
-th,
-td {
-  text-align: left;
-  padding: 0.4rem 0.5rem;
-  border-bottom: 1px solid var(--border);
-  vertical-align: top;
-}
-td a {
-  display: block;
-}
-.term {
-  font-family: var(--mono);
-  font-weight: 700;
-}
-.date {
-  white-space: nowrap;
-}
-.note {
-  color: var(--muted);
-  font-size: 0.9rem;
-}
-app-link-list {
-  display: block;
-  margin-bottom: 1rem;
+@layer app {
+  h2 {
+    font-size: var(--font-120);
+    margin: var(--space-175) 0 var(--space-50);
+  }
+  .table-wrap {
+    overflow-x: auto;
+  }
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: var(--font-90);
+  }
+  th,
+  td {
+    text-align: left;
+    padding: var(--space-40) var(--space-50);
+    border-bottom: var(--line-1) solid var(--border);
+    vertical-align: top;
+  }
+  td a {
+    display: block;
+  }
+  .term {
+    font-family: var(--mono);
+    font-weight: 700;
+  }
+  .date {
+    white-space: nowrap;
+  }
+  .note {
+    color: var(--muted);
+    font-size: var(--font-90);
+  }
+  app-link-list {
+    display: block;
+    margin-bottom: var(--space-100);
+  }
 }

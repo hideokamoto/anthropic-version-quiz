@@ -1,9 +1,9 @@
 import { Routes } from '@angular/router';
-import { AboutPage } from './pages/about';
-import { HomePage } from './pages/home';
-import { LicensesPage } from './pages/licenses';
-import { QuizPage } from './pages/quiz';
-import { ResultPage } from './pages/result';
+import { AboutPage } from '../pages/about';
+import { HomePage } from '../pages/home';
+import { LicensesPage } from '../pages/licenses';
+import { QuizPage } from '../pages/quiz';
+import { ResultPage } from '../pages/result';
 
 // Page titles live in data.title (not title) so LocalizedTitleStrategy can switch their language.
 export const routes: Routes = [

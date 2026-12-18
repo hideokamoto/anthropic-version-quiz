@@ -1,12 +1,30 @@
-import { Component, DestroyRef, inject, signal } from '@angular/core';
+import { Component, DestroyRef, inject, signal, WritableSignal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink, RouterOutlet } from '@angular/router';
 import { filter } from 'rxjs';
-import { I18n } from './i18n/i18n';
-import { APP_NAME } from './i18n/title';
+import { I18n } from '../i18n/i18n';
+import { APP_NAME } from '../i18n/app-name';
 import { Intro } from './intro/intro';
 
 type Tab = 'app' | 'intro';
+
+/** Keeps `target` in step with a media query for as long as the component lives. */
+function followMediaQuery(query: string, target: WritableSignal<boolean>): void {
+  const mq = matchMedia(query);
+  target.set(mq.matches);
+  const onChange = (e: MediaQueryListEvent) => target.set(e.matches);
+  mq.addEventListener('change', onChange);
+  inject(DestroyRef).onDestroy(() => mq.removeEventListener('change', onChange));
+}
+
+function onNavigationEnd(action: () => void): void {
+  inject(Router)
+    .events.pipe(
+      filter((e) => e instanceof NavigationEnd),
+      takeUntilDestroyed(),
+    )
+    .subscribe(action);
+}
 
 const M = {
   credits: { ja: 'クレジット', en: 'Credits' },
@@ -78,7 +96,7 @@ const M = {
         [attr.aria-labelledby]="wide() ? null : 'tab-intro'"
         [attr.aria-label]="wide() ? i18n.t(m.about) : null"
       >
-        <app-intro (play)="tab.set('app')" />
+        <app-intro (playQuiz)="tab.set('app')" />
       </aside>
     </div>
 
@@ -88,27 +106,17 @@ const M = {
   `,
 })
 export class App {
-  protected readonly i18n = inject(I18n);
-  protected readonly m = M;
-  protected readonly appName = APP_NAME;
+  readonly i18n = inject(I18n);
+  readonly m = M;
+  readonly appName = APP_NAME;
   /** SP でどちらを出すか。タブレット・PC では両方を並べるので使わない */
-  protected readonly tab = signal<Tab>('app');
+  readonly tab = signal<Tab>('app');
   /** styles.css の 2 カラムに切り替わる幅と揃える */
-  protected readonly wide = signal(false);
+  readonly wide = signal(false);
 
   constructor() {
-    const mq = matchMedia('(min-width: 768px)');
-    this.wide.set(mq.matches);
-    const onChange = (e: MediaQueryListEvent) => this.wide.set(e.matches);
-    mq.addEventListener('change', onChange);
-    inject(DestroyRef).onDestroy(() => mq.removeEventListener('change', onChange));
-
+    followMediaQuery('(min-width: 768px)', this.wide);
     // 紹介タブ内のリンクで画面を移ったら、移った先が見えるようにクイズのタブへ戻す
-    inject(Router)
-      .events.pipe(
-        filter((e) => e instanceof NavigationEnd),
-        takeUntilDestroyed(),
-      )
-      .subscribe(() => this.tab.set('app'));
+    onNavigationEnd(() => this.tab.set('app'));
   }
 }

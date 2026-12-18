@@ -1,20 +1,17 @@
-import { computed, Injectable, signal } from '@angular/core';
+import { computed, Service, signal } from '@angular/core';
 import { QuizMode, questionsFor } from '../data/questions';
-import { Text } from '../i18n/i18n';
 import { countCorrect, pickQuestions, PlayableQuestion } from './game';
-
-export const MODE_LABELS: Record<QuizMode, Text> = {
-  ui: { ja: 'claude.ai モード', en: 'claude.ai mode' },
-  api: { ja: 'API モード', en: 'API mode' },
-};
 
 const BEST_KEY = (mode: QuizMode) => `anthropic-version-quiz:best:${mode}`;
 
+function parseBest(raw: string | null): number | null {
+  const value = raw === null ? NaN : Number(raw);
+  return Number.isFinite(value) ? value : null;
+}
+
 function readBest(mode: QuizMode): number | null {
   try {
-    const raw = localStorage.getItem(BEST_KEY(mode));
-    const value = raw === null ? NaN : Number(raw);
-    return Number.isFinite(value) ? value : null;
+    return parseBest(localStorage.getItem(BEST_KEY(mode)));
   } catch {
     return null;
   }
@@ -28,7 +25,23 @@ function writeBest(mode: QuizMode, score: number): void {
   }
 }
 
-@Injectable({ providedIn: 'root' })
+function beats(score: number, previous: number | null): boolean {
+  return previous === null || score > previous;
+}
+
+function keepBest(mode: QuizMode, score: number): void {
+  if (beats(score, readBest(mode))) writeBest(mode, score);
+}
+
+function saveBest(mode: QuizMode | null, score: number): void {
+  if (mode) keepBest(mode, score);
+}
+
+function unanswered(questions: readonly PlayableQuestion[]): null[] {
+  return questions.map(() => null);
+}
+
+@Service()
 export class QuizStore {
   readonly mode = signal<QuizMode | null>(null);
   readonly questions = signal<PlayableQuestion[]>([]);
@@ -46,30 +59,37 @@ export class QuizStore {
     const questions = pickQuestions(questionsFor(mode));
     this.mode.set(mode);
     this.questions.set(questions);
-    this.answers.set(questions.map(() => null));
+    this.answers.set(unanswered(questions));
     this.index.set(0);
   }
 
   answer(choice: number): void {
-    if (this.currentAnswer() !== null) return;
-    this.answers.update((list) => list.map((a, i) => (i === this.index() ? choice : a)));
-    if (this.finished()) this.saveBest();
+    if (this.currentAnswer() === null) this.record(choice);
   }
 
   next(): boolean {
-    if (this.index() >= this.questions().length - 1) return false;
-    this.index.update((i) => i + 1);
-    return true;
+    return this.isLast() ? false : this.advance();
   }
 
   best(mode: QuizMode): number | null {
     return readBest(mode);
   }
 
-  private saveBest(): void {
-    const mode = this.mode();
-    if (!mode) return;
-    const previous = readBest(mode);
-    if (previous === null || this.score() > previous) writeBest(mode, this.score());
+  private record(choice: number): void {
+    this.answers.update((list) => list.map((a, i) => (i === this.index() ? choice : a)));
+    this.saveBestIfFinished();
+  }
+
+  private saveBestIfFinished(): void {
+    if (this.finished()) saveBest(this.mode(), this.score());
+  }
+
+  private isLast(): boolean {
+    return this.index() >= this.questions().length - 1;
+  }
+
+  private advance(): boolean {
+    this.index.update((i) => i + 1);
+    return true;
   }
 }

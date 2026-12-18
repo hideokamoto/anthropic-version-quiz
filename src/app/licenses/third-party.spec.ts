@@ -18,16 +18,18 @@ Copyright (c) Microsoft Corporation.
 --------------------------------------------------------------------------------
 `;
 
+const EXPECTED = [
+  {
+    name: '@angular/core',
+    license: 'MIT',
+    text: 'The MIT License\n\nCopyright (c) Google LLC.',
+  },
+  { name: 'tslib', license: '0BSD', text: 'Copyright (c) Microsoft Corporation.' },
+];
+
 describe('parseThirdPartyLicenses', () => {
   it('extracts package name, license id and full text', () => {
-    expect(parseThirdPartyLicenses(SAMPLE)).toEqual([
-      {
-        name: '@angular/core',
-        license: 'MIT',
-        text: 'The MIT License\n\nCopyright (c) Google LLC.',
-      },
-      { name: 'tslib', license: '0BSD', text: 'Copyright (c) Microsoft Corporation.' },
-    ]);
+    expect(parseThirdPartyLicenses(SAMPLE)).toEqual(EXPECTED);
   });
 
   it('returns an empty list for unrelated content', () => {

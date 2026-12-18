@@ -1,7 +1,9 @@
 import { Component, inject, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
-import { I18n, Text } from '../i18n/i18n';
-import { MODE_LABELS, QuizStore } from '../quiz/quiz-store';
+import { I18n } from '../i18n/i18n';
+import { Text } from '../i18n/text';
+import { MODE_LABELS } from '../quiz/mode-labels';
+import { QuizStore } from '../quiz/quiz-store';
 import { LinkList } from '../shared/link-list';
 
 const M = {
@@ -12,6 +14,10 @@ const M = {
   result: { ja: '結果を見る', en: 'See results' },
   next: { ja: '次の問題へ', en: 'Next question' },
 } as const;
+
+function scrollToTop(): void {
+  window.scrollTo({ top: 0 });
+}
 
 @Component({
   selector: 'app-quiz',
@@ -55,108 +61,43 @@ const M = {
       }
     }
   `,
-  styles: `
-    .progress {
-      color: var(--muted);
-      font-size: 0.9rem;
-      margin: 1rem 0 0.25rem;
-    }
-    h2 {
-      font-size: 1.3rem;
-      margin: 0 0 1rem;
-      line-height: 1.5;
-    }
-    .choices {
-      display: grid;
-      gap: 0.5rem;
-    }
-    .choice {
-      display: flex;
-      gap: 0.75rem;
-      align-items: flex-start;
-      text-align: left;
-      padding: 0.8rem 1rem;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      font: inherit;
-      cursor: pointer;
-      overflow-wrap: anywhere;
-    }
-    .choice:not(:disabled):hover,
-    .choice:focus-visible {
-      border-color: var(--accent);
-    }
-    .choice:disabled {
-      cursor: default;
-    }
-    .choice.correct {
-      border-color: var(--ok);
-      background: var(--ok-bg);
-    }
-    .choice.wrong {
-      border-color: var(--ng);
-      background: var(--ng-bg);
-    }
-    .letter {
-      font-family: var(--mono);
-      font-weight: 700;
-      color: var(--muted);
-    }
-    .feedback {
-      margin-top: 1.25rem;
-      padding: 1rem 1.1rem;
-      border-radius: 12px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      display: grid;
-      gap: 0.75rem;
-    }
-    .feedback p {
-      margin: 0;
-    }
-    .verdict {
-      font-weight: 700;
-      color: var(--ng);
-    }
-    .verdict.ok {
-      color: var(--ok);
-    }
-  `,
+  styleUrl: './quiz.css',
 })
 export class QuizPage implements OnInit {
-  protected readonly i18n = inject(I18n);
-  protected readonly store = inject(QuizStore);
-  private readonly router = inject(Router);
+  readonly i18n = inject(I18n);
+  readonly store = inject(QuizStore);
+  readonly router = inject(Router);
 
-  protected readonly m = M;
-  protected readonly labels = MODE_LABELS;
-  protected readonly letters = ['A', 'B', 'C', 'D'];
+  readonly m = M;
+  readonly labels = MODE_LABELS;
+  readonly letters = ['A', 'B', 'C', 'D'];
 
   ngOnInit(): void {
     if (!this.store.current()) void this.router.navigate(['/']);
   }
 
-  protected answered(): boolean {
+  answered(): boolean {
     return this.store.currentAnswer() !== null;
   }
 
-  protected isCorrect(): boolean {
+  isCorrect(): boolean {
     return this.store.currentAnswer() === this.store.current()?.answerIndex;
   }
 
-  protected wrongVerdict(answer: Text): string {
+  wrongVerdict(answer: Text): string {
     const a = this.i18n.t(answer);
     return this.i18n.lang() === 'ja' ? `不正解… 正解は「${a}」` : `Wrong… The answer is: ${a}`;
   }
 
-  protected isLast(): boolean {
+  isLast(): boolean {
     return this.store.index() === this.store.questions().length - 1;
   }
 
-  protected next(): void {
-    if (!this.store.next()) void this.router.navigate(['/result']);
-    else window.scrollTo({ top: 0 });
+  next(): void {
+    return this.store.next() ? scrollToTop() : this.showResult();
+  }
+
+  showResult(): void {
+    void this.router.navigate(['/result']);
   }
 }

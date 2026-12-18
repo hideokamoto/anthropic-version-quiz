@@ -1,7 +1,8 @@
 import { Component, inject, output } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { I18n, Text } from '../i18n/i18n';
-import { QUESTIONS_PER_GAME } from '../quiz/game';
+import { I18n } from '../../i18n/i18n';
+import { Text } from '../../i18n/text';
+import { QUESTIONS_PER_GAME } from '../../quiz/game';
 
 interface Faq {
   q: Text;
@@ -51,7 +52,7 @@ const M = {
           from facts checked against the official docs. No sign-up — it runs in your browser.
         </p>
       }
-      <button type="button" class="primary play" (click)="play.emit()">
+      <button type="button" class="primary play" (click)="playQuiz.emit()">
         {{ i18n.t(m.play) }}
       </button>
     </section>
@@ -98,114 +99,16 @@ const M = {
       <a routerLink="/about">{{ i18n.t(m.more) }}</a>
     </p>
   `,
-  styles: `
-    :host {
-      display: grid;
-      gap: 1.25rem;
-    }
-    section {
-      display: grid;
-      gap: 0.5rem;
-    }
-    .lead p {
-      margin: 0;
-      color: var(--muted);
-    }
-    .lead .eyebrow {
-      color: var(--accent);
-      font-weight: 700;
-      font-size: 0.85rem;
-      letter-spacing: 0.05em;
-    }
-    h2 {
-      margin: 0;
-      font-size: 1.35rem;
-      line-height: 1.4;
-    }
-    h3 {
-      margin: 0;
-      font-size: 1rem;
-    }
-    .play {
-      margin-top: 0.25rem;
-    }
-    .movie {
-      margin: 0;
-    }
-    .movie video {
-      display: block;
-      width: min(240px, 70%);
-      margin: 0 auto;
-      aspect-ratio: 9 / 16;
-      border-radius: 14px;
-      background: #1c1b19;
-    }
-    .steps {
-      margin: 0;
-      padding-left: 1.4rem;
-      display: grid;
-      gap: 0.5rem;
-      font-size: 0.9rem;
-      color: var(--muted);
-    }
-    .steps b {
-      display: block;
-      color: var(--text);
-    }
-    .faq {
-      display: grid;
-      gap: 0.4rem;
-    }
-    details {
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      background: var(--surface);
-      padding: 0.5rem 0.8rem;
-      font-size: 0.9rem;
-    }
-    summary {
-      cursor: pointer;
-      font-weight: 600;
-    }
-    details p {
-      margin: 0.4rem 0 0;
-      color: var(--muted);
-    }
-    .links {
-      margin: 0;
-      font-size: 0.9rem;
-    }
-    /* タブレット・PC: クイズが隣に見えているのでボタンは出さず、縦に長い動画は後ろへ回す */
-    @media (min-width: 768px) {
-      .play {
-        display: none;
-      }
-      .how {
-        order: 1;
-      }
-      .faq-sec {
-        order: 2;
-      }
-      .movie {
-        order: 3;
-      }
-      .links {
-        order: 4;
-      }
-      .movie video {
-        width: 200px;
-      }
-    }
-  `,
+  styleUrl: './intro.css',
 })
 export class Intro {
   /** SP でクイズのタブへ戻るための通知 */
-  readonly play = output<void>();
+  readonly playQuiz = output<void>();
 
-  protected readonly i18n = inject(I18n);
-  protected readonly m = M;
-  protected readonly perGame = QUESTIONS_PER_GAME;
-  protected readonly steps: Step[] = [
+  readonly i18n = inject(I18n);
+  readonly m = M;
+  readonly perGame = QUESTIONS_PER_GAME;
+  readonly steps: Step[] = [
     {
       title: { ja: 'モードを選ぶ', en: 'Pick a mode' },
       body: { ja: 'claude.ai モードと API モードの2種類', en: 'claude.ai mode or API mode' },
@@ -232,7 +135,7 @@ export class Intro {
       },
     },
   ];
-  protected readonly faqs: Faq[] = [
+  readonly faqs: Faq[] = [
     {
       q: { ja: '無料ですか？', en: 'Is it free?' },
       a: {

@@ -10,6 +10,15 @@ import {
 
 type LoadState = 'loading' | 'loaded' | 'unavailable';
 
+async function loadThirdPartyLicenses(): Promise<ThirdPartyLicense[]> {
+  const response = await fetch(THIRD_PARTY_LICENSES_FILE);
+  return response.ok ? parseThirdPartyLicenses(await response.text()) : [];
+}
+
+function stateFor(packages: readonly ThirdPartyLicense[]): LoadState {
+  return packages.length ? 'loaded' : 'unavailable';
+}
+
 const M = {
   top: { ja: '← トップへ', en: '← Back to top' },
   loading: { ja: '読み込み中…', en: 'Loading…' },
@@ -120,71 +129,27 @@ const M = {
       }
     }
   `,
-  styles: `
-    h2 {
-      font-size: 1.2rem;
-      margin: 1.75rem 0 0.5rem;
-    }
-    h3 {
-      font-size: 1rem;
-      margin: 1.25rem 0 0.5rem;
-    }
-    .table-wrap {
-      overflow-x: auto;
-    }
-    table {
-      border-collapse: collapse;
-      width: 100%;
-      font-size: 0.9rem;
-    }
-    th,
-    td {
-      text-align: left;
-      padding: 0.4rem 0.5rem;
-      border-bottom: 1px solid var(--border);
-    }
-    details {
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      background: var(--surface);
-      margin: 0.4rem 0;
-      padding: 0.4rem 0.75rem;
-    }
-    summary {
-      cursor: pointer;
-      font-family: var(--mono);
-      font-size: 0.9rem;
-    }
-    pre {
-      white-space: pre-wrap;
-      overflow-wrap: anywhere;
-      font-size: 0.75rem;
-      max-height: 20rem;
-      overflow-y: auto;
-    }
-    .note {
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-  `,
+  styleUrl: './licenses.css',
 })
 export class LicensesPage implements OnInit {
-  protected readonly i18n = inject(I18n);
-  protected readonly m = M;
-  protected readonly links = LICENSE_LINKS;
-  protected readonly repo = CREDIT_LINKS.repo;
-  protected readonly file = THIRD_PARTY_LICENSES_FILE;
-  protected readonly state = signal<LoadState>('loading');
-  protected readonly packages = signal<ThirdPartyLicense[]>([]);
+  readonly i18n = inject(I18n);
+  readonly m = M;
+  readonly links = LICENSE_LINKS;
+  readonly repo = CREDIT_LINKS.repo;
+  readonly file = THIRD_PARTY_LICENSES_FILE;
+  readonly state = signal<LoadState>('loading');
+  readonly packages = signal<ThirdPartyLicense[]>([]);
 
   async ngOnInit(): Promise<void> {
     try {
-      const response = await fetch(THIRD_PARTY_LICENSES_FILE);
-      const packages = response.ok ? parseThirdPartyLicenses(await response.text()) : [];
-      this.packages.set(packages);
-      this.state.set(packages.length ? 'loaded' : 'unavailable');
+      this.show(await loadThirdPartyLicenses());
     } catch {
       this.state.set('unavailable');
     }
+  }
+
+  show(packages: ThirdPartyLicense[]): void {
+    this.packages.set(packages);
+    this.state.set(stateFor(packages));
   }
 }

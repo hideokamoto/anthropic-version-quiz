@@ -132,52 +132,14 @@ const M = {
     <app-link-list [heading]="i18n.t(m.docs)" [links]="docs" />
     <app-link-list [heading]="i18n.t(m.news)" [links]="news" />
   `,
-  styles: `
-    h2 {
-      font-size: 1.2rem;
-      margin: 1.75rem 0 0.5rem;
-    }
-    .table-wrap {
-      overflow-x: auto;
-    }
-    table {
-      border-collapse: collapse;
-      width: 100%;
-      font-size: 0.9rem;
-    }
-    th,
-    td {
-      text-align: left;
-      padding: 0.4rem 0.5rem;
-      border-bottom: 1px solid var(--border);
-      vertical-align: top;
-    }
-    td a {
-      display: block;
-    }
-    .term {
-      font-family: var(--mono);
-      font-weight: 700;
-    }
-    .date {
-      white-space: nowrap;
-    }
-    .note {
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-    app-link-list {
-      display: block;
-      margin-bottom: 1rem;
-    }
-  `,
+  styleUrl: './about.css',
 })
 export class AboutPage {
-  protected readonly i18n = inject(I18n);
-  protected readonly m = M;
-  protected readonly sequence = SEQUENCE;
-  protected readonly credit = CREDIT_LINKS;
-  protected readonly verifiedAt = VERIFIED_AT;
-  protected readonly docs: Link[] = Object.values(DOC_LINKS);
-  protected readonly news: Link[] = Object.values(NEWS_LINKS);
+  readonly i18n = inject(I18n);
+  readonly m = M;
+  readonly sequence = SEQUENCE;
+  readonly credit = CREDIT_LINKS;
+  readonly verifiedAt = VERIFIED_AT;
+  readonly docs: Link[] = Object.values(DOC_LINKS);
+  readonly news: Link[] = Object.values(NEWS_LINKS);
 }

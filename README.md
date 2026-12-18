@@ -30,6 +30,7 @@ Node.js 24 以上が必要です（Angular 22 の要件）。
 npm ci
 npm start                 # http://localhost:4200/
 npx ng test --watch=false # ユニットテスト（問題データの検査を含む）
+npm run lint              # ESLint（eslint-plugin-stoic-angular の全ルール）
 npm run build:pages       # GitHub Pages 向けの本番ビルド（ライブラリのライセンス一覧も出力）
 ```
 
@@ -39,7 +40,7 @@ npm run build:pages       # GitHub Pages 向けの本番ビルド（ライブラ
 
 問題を追加するときは、`docs`（そのバージョンの公式ドキュメント）と `sources`（正解の根拠）に、公式ページへのリンクを必ず入れてください。テストでチェックしています。
 
-画面に出る文言は `{ ja: '…', en: '…' }` の形で日本語と英語の両方を書きます（`src/app/i18n/i18n.ts` の `Text` 型）。モデル ID のように言語で変わらないものだけ、ただの文字列で書けます。日本語を含む文字列を英訳なしで書くとテストが落ちます。
+画面に出る文言は `{ ja: '…', en: '…' }` の形で日本語と英語の両方を書きます（`src/app/i18n/text.ts` の `Text` 型）。モデル ID のように言語で変わらないものだけ、ただの文字列で書けます。日本語を含む文字列を英訳なしで書くとテストが落ちます。
 
 ## 紹介動画・OGP 画像の再生成
 

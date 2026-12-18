@@ -1,0 +1,95 @@
+@layer app {
+  :host {
+    --mode-card-min: 15rem;
+    --pop-offset: 6px;
+  }
+  .hero {
+    text-align: center;
+    padding: var(--space-150) 0 var(--space-100);
+  }
+  .eyebrow {
+    margin: 0;
+    color: var(--accent);
+    font-weight: 700;
+    letter-spacing: var(--tracking-wide);
+  }
+  h1 {
+    margin: var(--space-25) 0 var(--space-100);
+    font-size: clamp(var(--font-180), 6vw, var(--font-260));
+  }
+  .sequence {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-40);
+    list-style: none;
+    padding: 0;
+    margin: 0 0 var(--space-125);
+  }
+  .sequence li {
+    font-family: var(--mono);
+    padding: var(--space-30) var(--space-60);
+    border-radius: var(--radius-pill);
+    background: var(--surface);
+    border: var(--line-1) solid var(--border);
+    opacity: 0;
+    animation: pop 0.3s ease-out forwards;
+  }
+  .sequence li.next {
+    background: var(--accent);
+    color: var(--on-accent);
+    border-color: var(--accent);
+    font-weight: 700;
+  }
+  @keyframes pop {
+    from {
+      opacity: 0;
+      transform: translateY(var(--pop-offset));
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .sequence li {
+      animation: none;
+      opacity: 1;
+    }
+  }
+  .modes {
+    display: grid;
+    gap: var(--space-75);
+    grid-template-columns: repeat(auto-fit, minmax(var(--mode-card-min), 1fr));
+    margin: var(--space-150) 0;
+  }
+  .mode {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-35);
+    text-align: left;
+    padding: var(--space-100) var(--space-110);
+    border-radius: var(--radius-12);
+    border: var(--line-1) solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+    cursor: pointer;
+  }
+  .mode:hover,
+  .mode:focus-visible {
+    border-color: var(--accent);
+  }
+  .mode-name {
+    font-weight: 700;
+    font-size: var(--font-110);
+  }
+  .mode-desc {
+    color: var(--muted);
+    font-size: var(--font-90);
+  }
+  .best {
+    font-size: var(--font-80);
+    color: var(--accent);
+  }
+}

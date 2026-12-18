@@ -1,7 +1,7 @@
 import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
 import { provideRouter, TitleStrategy, withHashLocation } from '@angular/router';
 import { routes } from './app.routes';
-import { LocalizedTitleStrategy } from './i18n/title';
+import { LocalizedTitleStrategy } from '../i18n/title';
 
 export const appConfig: ApplicationConfig = {
   providers: [

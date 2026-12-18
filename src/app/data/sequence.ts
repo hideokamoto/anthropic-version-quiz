@@ -1,4 +1,4 @@
-import { Text } from '../i18n/i18n';
+import { Text } from '../i18n/text';
 import { Link, modelPage as mp, NEWS_LINKS as N } from './links';
 
 export interface SequenceTerm {

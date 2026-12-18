@@ -1,0 +1,39 @@
+@layer app {
+  h2 {
+    font-size: var(--font-120);
+    margin: var(--space-175) 0 var(--space-50);
+  }
+  .table-wrap {
+    overflow-x: auto;
+  }
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: var(--font-90);
+  }
+  th,
+  td {
+    text-align: left;
+    padding: var(--space-40) var(--space-50);
+    border-bottom: var(--line-1) solid var(--border);
+    vertical-align: top;
+  }
+  td a {
+    display: block;
+  }
+  .term {
+    font-family: var(--mono);
+    font-weight: 700;
+  }
+  .date {
+    white-space: nowrap;
+  }
+  .note {
+    color: var(--muted);
+    font-size: var(--font-90);
+  }
+  app-link-list {
+    display: block;
+    margin-bottom: var(--space-100);
+  }
+}

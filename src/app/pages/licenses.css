@@ -1,0 +1,50 @@
+@layer app {
+  :host {
+    --license-text-max: 20rem;
+  }
+  h2 {
+    font-size: var(--font-120);
+    margin: var(--space-175) 0 var(--space-50);
+  }
+  h3 {
+    font-size: var(--font-100);
+    margin: var(--space-125) 0 var(--space-50);
+  }
+  .table-wrap {
+    overflow-x: auto;
+  }
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: var(--font-90);
+  }
+  th,
+  td {
+    text-align: left;
+    padding: var(--space-40) var(--space-50);
+    border-bottom: var(--line-1) solid var(--border);
+  }
+  details {
+    border: var(--line-1) solid var(--border);
+    border-radius: var(--radius-8);
+    background: var(--surface);
+    margin: var(--space-40) 0;
+    padding: var(--space-40) var(--space-75);
+  }
+  summary {
+    cursor: pointer;
+    font-family: var(--mono);
+    font-size: var(--font-90);
+  }
+  pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font-size: var(--font-75);
+    max-height: var(--license-text-max);
+    overflow-y: auto;
+  }
+  .note {
+    color: var(--muted);
+    font-size: var(--font-90);
+  }
+}

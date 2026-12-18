@@ -1,0 +1,17 @@
+@layer app {
+  h4 {
+    margin: 0 0 var(--space-25);
+    font-size: var(--font-80);
+    color: var(--muted);
+    font-weight: 600;
+  }
+  ul {
+    margin: 0;
+    padding-left: var(--space-110);
+  }
+  li {
+    margin: var(--space-15) 0;
+    font-size: var(--font-90);
+    overflow-wrap: anywhere;
+  }
+}

@@ -1,4 +1,4 @@
-import { Text } from '../i18n/i18n';
+import { Text } from '../i18n/text';
 import { DOC_LINKS as D, Link, modelPage as mp, NEWS_LINKS as N } from './links';
 
 export type QuizMode = 'ui' | 'api';

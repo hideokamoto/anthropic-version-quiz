@@ -1,9 +1,12 @@
 import { Component, computed, inject, OnInit } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
-import { I18n, Text } from '../i18n/i18n';
-import { APP_NAME } from '../i18n/title';
+import { I18n } from '../i18n/i18n';
+import { Lang, Text } from '../i18n/text';
+import { APP_NAME } from '../i18n/app-name';
 import { rankFor } from '../quiz/game';
-import { MODE_LABELS, QuizStore } from '../quiz/quiz-store';
+import { MODE_LABELS } from '../quiz/mode-labels';
+import { QuizMode } from '../data/questions';
+import { QuizStore } from '../quiz/quiz-store';
 import { LinkList } from '../shared/link-list';
 
 const APP_URL = 'https://hideokamoto.github.io/anthropic-version-quiz/';
@@ -17,6 +20,28 @@ const M = {
   answer: { ja: '正解：', en: 'Answer: ' },
   docs: { ja: 'このバージョンの公式ドキュメント', en: 'Official docs for this version' },
 } as const;
+
+interface ShareContent {
+  name: string;
+  label: string;
+  score: string;
+  rank: string;
+}
+
+const SHARE_TEXT: Record<Lang, (c: ShareContent) => string> = {
+  ja: (c) => `${c.name}（${c.label}）で ${c.score} 問正解！称号「${c.rank}」 #Anthropic数列`,
+  en: (c) => `I scored ${c.score} on the ${c.name} (${c.label})! Title: “${c.rank}” #Anthropic数列`,
+};
+
+function appUrlFor(lang: Lang): string {
+  // 英語で遊んだ人のシェアは、開いた人にも英語で見せる
+  return lang === 'ja' ? APP_URL : `${APP_URL}?lang=${lang}`;
+}
+
+function tweetUrl(text: string, url: string): string {
+  const params = new URLSearchParams({ text, url });
+  return `https://twitter.com/intent/tweet?${params.toString()}`;
+}
 
 @Component({
   selector: 'app-result',
@@ -56,127 +81,51 @@ const M = {
       </ol>
     }
   `,
-  styles: `
-    .summary {
-      text-align: center;
-      padding: 1.5rem 1rem;
-      margin-top: 1rem;
-      border-radius: 14px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-    }
-    .summary p {
-      margin: 0.2rem 0;
-    }
-    .mode {
-      color: var(--muted);
-    }
-    .score {
-      font-size: 3rem;
-      font-weight: 800;
-      font-family: var(--mono);
-    }
-    .score small {
-      font-size: 1.2rem;
-      color: var(--muted);
-    }
-    .rank {
-      font-weight: 700;
-      color: var(--accent);
-    }
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      justify-content: center;
-      align-items: center;
-      margin-top: 1rem;
-    }
-    .actions button,
-    .actions a:not(.primary) {
-      padding: 0.6rem 1rem;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: transparent;
-      color: var(--text);
-      font: inherit;
-      cursor: pointer;
-      text-decoration: none;
-    }
-    h2 {
-      margin: 2rem 0 0.75rem;
-      font-size: 1.2rem;
-    }
-    .review {
-      padding-left: 1.25rem;
-      display: grid;
-      gap: 1rem;
-    }
-    .review li {
-      padding-left: 0.25rem;
-      border-left: 3px solid var(--ng);
-      padding: 0.25rem 0 0.25rem 0.75rem;
-    }
-    .review li.ok {
-      border-left-color: var(--ok);
-    }
-    .review p {
-      margin: 0.2rem 0;
-    }
-    .q {
-      font-weight: 600;
-    }
-    .yours {
-      color: var(--ng);
-    }
-    .explain {
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-    app-link-list {
-      display: block;
-      margin-top: 0.4rem;
-    }
-  `,
+  styleUrl: './result.css',
 })
 export class ResultPage implements OnInit {
-  protected readonly i18n = inject(I18n);
-  protected readonly store = inject(QuizStore);
-  private readonly router = inject(Router);
+  readonly i18n = inject(I18n);
+  readonly store = inject(QuizStore);
+  readonly router = inject(Router);
 
-  protected readonly m = M;
-  protected readonly labels = MODE_LABELS;
-  protected readonly total = computed(() => this.store.questions().length);
-  protected readonly rank = computed(() => rankFor(this.store.score(), this.total()));
-  protected readonly shareUrl = computed(() => {
-    const mode = this.store.mode();
-    const lang = this.i18n.lang();
-    const name = this.i18n.t(APP_NAME);
-    const label = mode ? this.i18n.t(MODE_LABELS[mode]) : '';
-    const score = `${this.store.score()}/${this.total()}`;
-    const rank = this.i18n.t(this.rank());
-    const text =
-      lang === 'ja'
-        ? `${name}（${label}）で ${score} 問正解！称号「${rank}」 #Anthropic数列`
-        : `I scored ${score} on the ${name} (${label})! Title: “${rank}” #Anthropic数列`;
-    // 英語で遊んだ人のシェアは、開いた人にも英語で見せる
-    const url = lang === 'ja' ? APP_URL : `${APP_URL}?lang=${lang}`;
-    const params = new URLSearchParams({ text, url });
-    return `https://twitter.com/intent/tweet?${params.toString()}`;
-  });
+  readonly m = M;
+  readonly labels = MODE_LABELS;
+  readonly total = computed(() => this.store.questions().length);
+  readonly rank = computed(() => rankFor(this.store.score(), this.total()));
+  readonly shareUrl = computed(() => tweetUrl(this.shareText(), appUrlFor(this.i18n.lang())));
 
   ngOnInit(): void {
     if (!this.store.finished()) void this.router.navigate(['/']);
   }
 
-  protected yourAnswer(choice: Text): string {
+  yourAnswer(choice: Text): string {
     const a = this.i18n.t(choice);
     return this.i18n.lang() === 'ja' ? `（あなたの回答：${a}）` : ` (your answer: ${a})`;
   }
 
-  protected retry(): void {
+  shareText(): string {
+    return SHARE_TEXT[this.i18n.lang()]({
+      name: this.i18n.t(APP_NAME),
+      label: this.modeLabel(),
+      score: `${this.store.score()}/${this.total()}`,
+      rank: this.i18n.t(this.rank()),
+    });
+  }
+
+  modeLabel(): string {
     const mode = this.store.mode();
-    if (!mode) return;
+    return mode ? this.i18n.t(MODE_LABELS[mode]) : '';
+  }
+
+  retry(): void {
+    this.restartIn(this.store.mode());
+  }
+
+  restartIn(mode: QuizMode | null): void {
+    if (mode) this.restart(mode);
+  }
+
+  restart(mode: QuizMode): void {
     this.store.start(mode);
     void this.router.navigate(['/quiz']);
   }

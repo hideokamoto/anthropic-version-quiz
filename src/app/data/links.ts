@@ -1,4 +1,4 @@
-import { Text } from '../i18n/i18n';
+import { Text } from '../i18n/text';
 
 export interface Link {
   label: Text;

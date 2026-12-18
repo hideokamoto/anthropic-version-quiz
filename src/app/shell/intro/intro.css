@@ -1,0 +1,101 @@
+@layer app {
+  :host {
+    --video-width: 240px;
+    --video-width-wide: 200px;
+    display: grid;
+    gap: var(--space-125);
+  }
+  section {
+    display: grid;
+    gap: var(--space-50);
+  }
+  .lead p {
+    margin: 0;
+    color: var(--muted);
+  }
+  .lead .eyebrow {
+    color: var(--accent);
+    font-weight: 700;
+    font-size: var(--font-85);
+    letter-spacing: var(--tracking-wide);
+  }
+  h2 {
+    margin: 0;
+    font-size: var(--font-135);
+    line-height: 1.4;
+  }
+  h3 {
+    margin: 0;
+    font-size: var(--font-100);
+  }
+  .play {
+    margin-top: var(--space-25);
+  }
+  .movie {
+    margin: 0;
+  }
+  .movie video {
+    display: block;
+    width: min(var(--video-width), 70%);
+    margin: 0 auto;
+    aspect-ratio: 9 / 16;
+    border-radius: var(--radius-14);
+    background: var(--video-backdrop);
+  }
+  .steps {
+    margin: 0;
+    padding-left: var(--space-140);
+    display: grid;
+    gap: var(--space-50);
+    font-size: var(--font-90);
+    color: var(--muted);
+  }
+  .steps b {
+    display: block;
+    color: var(--text);
+  }
+  .faq {
+    display: grid;
+    gap: var(--space-40);
+  }
+  details {
+    border: var(--line-1) solid var(--border);
+    border-radius: var(--radius-10);
+    background: var(--surface);
+    padding: var(--space-50) var(--space-80);
+    font-size: var(--font-90);
+  }
+  summary {
+    cursor: pointer;
+    font-weight: 600;
+  }
+  details p {
+    margin: var(--space-40) 0 0;
+    color: var(--muted);
+  }
+  .links {
+    margin: 0;
+    font-size: var(--font-90);
+  }
+  /* タブレット・PC: クイズが隣に見えているのでボタンは出さず、縦に長い動画は後ろへ回す */
+  @media (min-width: 768px) {
+    .play {
+      display: none;
+    }
+    .how {
+      order: 1;
+    }
+    .faq-sec {
+      order: 2;
+    }
+    .movie {
+      order: 3;
+    }
+    .links {
+      order: 4;
+    }
+    .movie video {
+      width: var(--video-width-wide);
+    }
+  }
+}

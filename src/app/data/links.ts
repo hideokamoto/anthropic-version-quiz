@@ -9,19 +9,21 @@ const DOCS = 'https://platform.claude.com/docs/en';
 const NEWS = 'https://www.anthropic.com/news';
 const SUPPORT = 'https://support.claude.com/en/articles';
 
-/** Model pages confirmed to exist on platform.claude.com (2026-12-04). */
+/** Model pages confirmed to exist on platform.claude.com (2026-12-23). */
 type ModelSlug =
   | 'fable-5-2'
   | 'mythos-5-2'
   | 'fable-5-1'
   | 'mythos-5-1'
   | 'fable-5'
+  | 'opus-5-6'
   | 'opus-5-5'
   | 'opus-5'
   | 'opus-4-8'
   | 'opus-4-7'
   | 'opus-4-6'
   | 'opus-4-5'
+  | 'sonnet-5-6'
   | 'sonnet-5-5'
   | 'sonnet-5'
   | 'sonnet-4-6'
@@ -34,12 +36,14 @@ const MODEL_NAMES: Record<ModelSlug, string> = {
   'fable-5-1': 'Claude Fable 5.1',
   'mythos-5-1': 'Claude Mythos 5.1',
   'fable-5': 'Claude Fable 5',
+  'opus-5-6': 'Claude Opus 5.6',
   'opus-5-5': 'Claude Opus 5.5',
   'opus-5': 'Claude Opus 5',
   'opus-4-8': 'Claude Opus 4.8',
   'opus-4-7': 'Claude Opus 4.7',
   'opus-4-6': 'Claude Opus 4.6',
   'opus-4-5': 'Claude Opus 4.5',
+  'sonnet-5-6': 'Claude Sonnet 5.6',
   'sonnet-5-5': 'Claude Sonnet 5.5',
   'sonnet-5': 'Claude Sonnet 5',
   'sonnet-4-6': 'Claude Sonnet 4.6',
@@ -107,6 +111,10 @@ export const NEWS_LINKS = {
     label: 'Introducing Claude Fable 5.2 and Claude Mythos 5.2',
     url: 'https://www.anthropic.com/claude-fable-and-mythos-5-2',
   },
+  opus56: {
+    label: 'Introducing Claude Opus 5.6 and Claude Sonnet 5.6',
+    url: 'https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6',
+  },
   glasswing: { label: 'Project Glasswing', url: 'https://www.anthropic.com/glasswing' },
 } satisfies Record<string, Link>;
 
@@ -123,14 +131,6 @@ export const DOC_LINKS = {
     url: `${DOCS}/release-notes/overview`,
   },
   pricing: { label: 'Pricing', url: `${DOCS}/about-claude/pricing` },
-  whatsNewOpus55: {
-    label: "What's new in Claude Opus 5.5",
-    url: `${DOCS}/models/opus-5-5/whats-new-opus-5-5`,
-  },
-  whatsNewSonnet55: {
-    label: "What's new in Claude Sonnet 5.5",
-    url: `${DOCS}/models/sonnet-5-5/whats-new-sonnet-5-5`,
-  },
   bedrock: {
     label: 'Claude in Amazon Bedrock (bedrock-mantle)',
     url: `${DOCS}/build-with-claude/claude-in-amazon-bedrock`,

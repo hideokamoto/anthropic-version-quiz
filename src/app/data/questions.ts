@@ -17,7 +17,7 @@ export interface Question {
 }
 
 /** Date the facts below were checked against the linked pages. */
-export const VERIFIED_AT = '2026-12-04';
+export const VERIFIED_AT = '2026-12-23';
 
 const UI: Question[] = [
   {
@@ -168,14 +168,14 @@ const UI: Question[] = [
     id: 'U9',
     mode: 'ui',
     question: {
-      ja: '公式の料金表に載っていないモデル名は？',
-      en: 'Which model name does not appear on the official pricing page?',
+      ja: '公式の料金表にも廃止予定表にも載っていないモデル名は？',
+      en: 'Which model name appears on neither the official pricing page nor the deprecations page?',
     },
     correct: 'Haiku 4',
     wrong: ['Haiku 4.5', 'Haiku 3.5', 'Sonnet 4'],
     explanation: {
-      ja: 'Haiku は 3 → 3.5 → 4.5 と進みました。Haiku 4 は料金表にも廃止予定表にも載っていません（2026年9月時点）。',
-      en: 'Haiku went 3 → 3.5 → 4.5. Haiku 4 appears on neither the pricing page nor the deprecations page (as of September 2026).',
+      ja: 'Haiku は 3 → 3.5 → 4.5 → 5.5 と進みました。Haiku 4 は料金表にも廃止予定表にも載っていません（2026年12月時点）。Haiku 3.5 は廃止済みで、廃止予定表に載っています。',
+      en: 'Haiku went 3 → 3.5 → 4.5 → 5.5. Haiku 4 appears on neither the pricing page nor the deprecations page (as of December 2026). Haiku 3.5 is retired and is listed on the deprecations page.',
     },
     docs: [mp('haiku-4-5'), N.haiku45],
     sources: [D.pricing, D.deprecations],
@@ -337,8 +337,8 @@ const UI: Question[] = [
     correct: 'Opus 5.5',
     wrong: ['Sonnet 4.6', 'Opus 4.6', 'Opus 4.7'],
     explanation: {
-      ja: 'ヘルプセンターに、Fable 5.2・Haiku 5.5・Sonnet 5.5・Opus 5.5・Fable 5.1・Opus 5 は Thinking をオフにできないと書かれています。',
-      en: "The Help Center says Thinking can't be turned off for Fable 5.2, Haiku 5.5, Sonnet 5.5, Opus 5.5, Fable 5.1 and Opus 5.",
+      ja: 'ヘルプセンターに、Fable 5.2・Fable 5.1・Opus 5.6・Opus 5.5・Opus 5・Sonnet 5.6・Sonnet 5.5・Haiku 5.5 は Thinking をオフにできないと書かれています（2026年12月時点）。',
+      en: "The Help Center says Thinking can't be turned off for Fable 5.2, Fable 5.1, Opus 5.6, Opus 5.5, Opus 5, Sonnet 5.6, Sonnet 5.5 and Haiku 5.5 (as of December 2026).",
     },
     docs: [mp('opus-5-5'), D.thinking],
     sources: [D.claudeAiModelSettings],
@@ -471,7 +471,7 @@ const UI: Question[] = [
       ja: 'Opus 5.5 が2026年9月22日、Sonnet 5.5 が9月28日です。Sonnet 5.5 の料金は Sonnet 5 と同じ、100万トークンあたり入力 $2／出力 $10 です。Haiku 5.5 は3番目で、10月7日に公開されました。',
       en: 'Opus 5.5 came out on September 22, 2026 and Sonnet 5.5 on September 28. Sonnet 5.5 is priced the same as Sonnet 5: $2 input / $10 output per million tokens. Haiku 5.5 came third, on October 7.',
     },
-    docs: [mp('sonnet-5-5'), N.sonnet55, D.whatsNewSonnet55],
+    docs: [mp('sonnet-5-5'), N.sonnet55],
     sources: [D.releaseNotes, mp('sonnet-5-5')],
   },
   {
@@ -482,10 +482,10 @@ const UI: Question[] = [
       en: 'Which new number came after “5.5” in the sequence?',
     },
     correct: '5.2',
-    wrong: ['5.6', '6', '5.7'],
+    wrong: ['5.3', '6', '5.7'],
     explanation: {
-      ja: '2026年11月9日に Fable 5.2 と Mythos 5.2 が公開されました。9月の「5.5」のあとに、番号が「5.2」へ戻っています。',
-      en: 'Fable 5.2 and Mythos 5.2 were released on November 9, 2026. After “5.5” in September, the number went back to “5.2”.',
+      ja: '2026年11月9日に Fable 5.2 と Mythos 5.2 が公開されました。9月の「5.5」のあとに、番号が「5.2」へ戻っています。「5.6」が出たのは、そのあとの12月です。',
+      en: 'Fable 5.2 and Mythos 5.2 were released on November 9, 2026. After “5.5” in September, the number went back to “5.2”. “5.6” only followed in December.',
     },
     docs: [mp('fable-5-2'), N.fable52],
     sources: [D.releaseNotes, D.deprecations],
@@ -525,6 +525,62 @@ const UI: Question[] = [
     },
     docs: [mp('fable-5-2'), mp('fable-5-1')],
     sources: [D.pricing, D.overview],
+  },
+  {
+    id: 'U30',
+    mode: 'ui',
+    question: {
+      ja: '数列で「5.2」の次に登場した新しい番号は？',
+      en: 'Which new number came after “5.2” in the sequence?',
+    },
+    correct: '5.6',
+    wrong: ['5.3', '6', '5.7'],
+    explanation: {
+      ja: '2026年12月21日に Opus 5.6 と Sonnet 5.6 が公開されました。11月の「5.2」のあと、番号は「5.6」へ進みました。',
+      en: 'Opus 5.6 and Sonnet 5.6 were released on December 21, 2026. After “5.2” in November, the number moved on to “5.6”.',
+    },
+    docs: [mp('opus-5-6'), mp('sonnet-5-6'), N.opus56],
+    sources: [D.releaseNotes, D.deprecations],
+  },
+  {
+    id: 'U31',
+    mode: 'ui',
+    question: {
+      ja: '2026年12月21日に同時に公開されたモデルは？',
+      en: 'Which models were released together on December 21, 2026?',
+    },
+    correct: { ja: 'Opus 5.6 と Sonnet 5.6', en: 'Opus 5.6 and Sonnet 5.6' },
+    wrong: [
+      { ja: 'Opus 5.6 と Haiku 5.6', en: 'Opus 5.6 and Haiku 5.6' },
+      { ja: 'Fable 5.6 と Mythos 5.6', en: 'Fable 5.6 and Mythos 5.6' },
+      { ja: 'Sonnet 5.6 と Haiku 5.6', en: 'Sonnet 5.6 and Haiku 5.6' },
+    ],
+    explanation: {
+      ja: '発表記事のタイトルは "Introducing Claude Opus 5.6 and Claude Sonnet 5.6" です。リリースノートの同じ日の項目にも、この2つのモデルの公開が書かれています。',
+      en: 'The announcement is titled "Introducing Claude Opus 5.6 and Claude Sonnet 5.6". The release notes entry for the same day also lists the launch of these two models.',
+    },
+    docs: [mp('opus-5-6'), mp('sonnet-5-6'), N.opus56],
+    sources: [D.releaseNotes, N.opus56],
+  },
+  {
+    id: 'U32',
+    mode: 'ui',
+    question: {
+      ja: 'Opus 5.6 の料金は、Opus 5.5 と比べてどうなった？',
+      en: "How does Opus 5.6's price compare with Opus 5.5?",
+    },
+    correct: { ja: '変わらない', en: 'The same' },
+    wrong: [
+      { ja: '安くなった', en: 'Cheaper' },
+      { ja: '高くなった', en: 'More expensive' },
+      { ja: '無料になった', en: 'Free' },
+    ],
+    explanation: {
+      ja: '100万トークンあたり、どちらも入力 $4／出力 $20 です。発表記事にも "available at the same price" とあります。',
+      en: 'Per million tokens, both cost $4 input / $20 output. The announcement also says it is "available at the same price".',
+    },
+    docs: [mp('opus-5-6'), mp('opus-5-5')],
+    sources: [D.pricing, N.opus56],
   },
 ];
 
@@ -640,8 +696,8 @@ const API: Question[] = [
     correct: 'Haiku 4.5',
     wrong: ['Sonnet 5.5', 'Opus 5.5', 'Fable 5.1'],
     explanation: {
-      ja: 'Haiku 4.5 の ID は claude-haiku-4-5-20251001 です。2026年12月時点の最新ラインナップ（Fable 5.2・Opus 5.5・Sonnet 5.5・Haiku 5.5）は、4つとも日付なしの ID です。',
-      en: "Haiku 4.5's ID is claude-haiku-4-5-20251001. The latest lineup as of December 2026 (Fable 5.2, Opus 5.5, Sonnet 5.5, Haiku 5.5) uses dateless IDs only.",
+      ja: 'Haiku 4.5 の ID は claude-haiku-4-5-20251001 です。2026年12月時点の最新ラインナップ（Fable 5.2・Opus 5.6・Sonnet 5.6・Haiku 5.5）は、4つとも日付なしの ID です。',
+      en: "Haiku 4.5's ID is claude-haiku-4-5-20251001. The latest lineup as of December 2026 (Fable 5.2, Opus 5.6, Sonnet 5.6, Haiku 5.5) uses dateless IDs only.",
     },
     docs: [mp('haiku-4-5')],
     sources: [D.overview],
@@ -700,7 +756,10 @@ const API: Question[] = [
     },
     correct: 'anthropic.',
     wrong: ['aws.', 'bedrock/', 'claude:'],
-    explanation: { ja: '例：anthropic.claude-opus-5-5', en: 'Example: anthropic.claude-opus-5-5' },
+    explanation: {
+      ja: '例：anthropic.claude-haiku-5-5',
+      en: 'Example: anthropic.claude-haiku-5-5',
+    },
     docs: [D.bedrock],
     sources: [D.overview],
   },
@@ -708,24 +767,24 @@ const API: Question[] = [
     id: 'A12',
     mode: 'api',
     question: {
-      ja: 'Amazon Bedrock（InvokeModel）での Opus 4.5 のモデル ID は？',
-      en: "What is Opus 4.5's model ID on Amazon Bedrock (InvokeModel)?",
+      ja: 'Amazon Bedrock（InvokeModel）での Opus 4.5 のベースモデル ID は？',
+      en: "What is Opus 4.5's base model ID on Amazon Bedrock (InvokeModel)?",
     },
     correct: 'anthropic.claude-opus-4-5-20251101-v1:0',
     wrong: ['anthropic.claude-opus-4-5', 'claude-opus-4-5@20251101', 'bedrock.claude-opus-4-5-v1'],
     explanation: {
-      ja: 'InvokeModel 用の ID には末尾に -v1:0 が付きます。',
-      en: 'InvokeModel IDs end with -v1:0.',
+      ja: 'このモデルの InvokeModel 用の ID には、末尾に -v1:0 が付きます。呼び出すときは、前に global. などを付けた ID を使います。',
+      en: "This model's InvokeModel ID ends with -v1:0. To call it, you prefix the ID with global. or similar.",
     },
     docs: [mp('opus-4-5'), D.bedrockLegacy],
-    sources: [mp('opus-4-5')],
+    sources: [D.bedrockLegacy, mp('opus-4-5')],
   },
   {
     id: 'A13',
     mode: 'api',
     question: {
-      ja: 'Amazon Bedrock（InvokeModel）での Opus 4.6 のモデル ID は？',
-      en: "What is Opus 4.6's model ID on Amazon Bedrock (InvokeModel)?",
+      ja: 'Amazon Bedrock（InvokeModel）での Opus 4.6 のベースモデル ID は？',
+      en: "What is Opus 4.6's base model ID on Amazon Bedrock (InvokeModel)?",
     },
     correct: 'anthropic.claude-opus-4-6-v1',
     wrong: ['anthropic.claude-opus-4-6-v1:0', 'anthropic.claude-opus-4-6', 'claude-opus-4-6@v1'],
@@ -734,7 +793,7 @@ const API: Question[] = [
       en: 'Even within the 4.6 generation, Sonnet 4.6 is anthropic.claude-sonnet-4-6, without -v1.',
     },
     docs: [mp('opus-4-6'), D.bedrockLegacy],
-    sources: [mp('opus-4-6'), mp('sonnet-4-6')],
+    sources: [D.bedrockLegacy, mp('opus-4-6'), mp('sonnet-4-6')],
   },
   {
     id: 'A14',
@@ -854,11 +913,11 @@ const API: Question[] = [
     correct: 'Opus 5.5',
     wrong: ['Fable 5.1', 'Sonnet 5.5', 'Opus 5'],
     explanation: {
-      ja: 'ほかの3つの既定値は high です。2026年10月に出た Haiku 5.5 も medium が既定値です。',
-      en: 'The other three default to high. Haiku 5.5, released in October 2026, also defaults to medium.',
+      ja: 'ほかの3つの既定値は high です。2026年12月時点で medium が既定値なのは、Opus 5.6・Opus 5.5・Sonnet 5.6・Haiku 5.5 の4つです。',
+      en: 'The other three default to high. As of December 2026, four models default to medium: Opus 5.6, Opus 5.5, Sonnet 5.6 and Haiku 5.5.',
     },
     docs: [mp('opus-5-5'), D.effort],
-    sources: [D.overview, mp('opus-5')],
+    sources: [D.effort, mp('opus-5-5'), mp('opus-5')],
   },
   {
     id: 'A21',
@@ -906,7 +965,7 @@ const API: Question[] = [
       en: "It's normally 10%, and 5% for Opus 5.5. Its successor, Fable 5.2, is also 2.5%.",
     },
     docs: [mp('fable-5-1'), D.promptCaching],
-    sources: [D.overview],
+    sources: [D.pricing, D.overview],
   },
   {
     id: 'A24',
@@ -964,7 +1023,7 @@ const API: Question[] = [
       ja: 'Sonnet 5.5 では拒否されます。up-front thinking をオフにするには thinking: {type: "between_tools"} を使います（effort が high 以下のときだけ）。',
       en: 'Sonnet 5.5 rejects it. To turn off up-front thinking, use thinking: {type: "between_tools"} (only when effort is high or lower).',
     },
-    docs: [mp('sonnet-5-5'), D.whatsNewSonnet55, D.thinking],
+    docs: [mp('sonnet-5-5'), D.thinking],
     sources: [mp('sonnet-5-5')],
   },
   {
@@ -981,8 +1040,8 @@ const API: Question[] = [
       'bedrock.claude-fable-5-2',
     ],
     explanation: {
-      ja: 'Fable 5.2 は global. 付きの ID だけが載っています。同じ表で Opus 5.5 は anthropic.claude-opus-5-5 です。',
-      en: 'Only the global.-prefixed ID is listed for Fable 5.2. In the same table, Opus 5.5 is anthropic.claude-opus-5-5.',
+      ja: 'Fable 5.2 は global. 付きの ID だけが載っています。同じ表で Haiku 5.5 は anthropic.claude-haiku-5-5 です。',
+      en: 'Only the global.-prefixed ID is listed for Fable 5.2. In the same table, Haiku 5.5 is anthropic.claude-haiku-5-5.',
     },
     docs: [mp('fable-5-2'), D.bedrockLegacy],
     sources: [D.overview],
@@ -1020,11 +1079,27 @@ const API: Question[] = [
     correct: 'Haiku 5.5',
     wrong: ['Fable 5.2', 'Sonnet 5.5', 'Opus 5'],
     explanation: {
-      ja: 'Effort のドキュメントに "Claude Opus 5.5 and Claude Haiku 5.5 default to medium" とあります。ほかの3つは high です。',
-      en: 'The Effort docs say "Claude Opus 5.5 and Claude Haiku 5.5 default to medium". The other three default to high.',
+      ja: 'Effort のドキュメントは、medium が既定値のモデルとして Opus 5.6・Opus 5.5・Sonnet 5.6・Haiku 5.5 を挙げ、ほかの effort 対応モデルの既定値は high だと書いています（2026年12月時点）。',
+      en: 'The Effort docs list Opus 5.6, Opus 5.5, Sonnet 5.6 and Haiku 5.5 as the models that default to medium, and say every other model that supports effort defaults to high (as of December 2026).',
     },
     docs: [mp('haiku-5-5'), D.effort],
     sources: [D.effort, D.overview],
+  },
+  {
+    id: 'A30',
+    mode: 'api',
+    question: {
+      ja: 'Sonnet 5.6 の、API での effort の既定値は？',
+      en: "What is Sonnet 5.6's default effort in the API?",
+    },
+    correct: 'medium',
+    wrong: ['high', 'low', 'xhigh'],
+    explanation: {
+      ja: 'リリースノートに "On Claude Sonnet 5.6, thinking is always on and the default effort is medium" とあります。Sonnet 5.5 の既定値は high でした。',
+      en: 'The release notes say "On Claude Sonnet 5.6, thinking is always on and the default effort is medium". Sonnet 5.5 defaulted to high.',
+    },
+    docs: [mp('sonnet-5-6'), D.effort],
+    sources: [D.releaseNotes, D.effort],
   },
 ];
 

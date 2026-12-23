@@ -94,4 +94,10 @@ export const SEQUENCE: readonly SequenceTerm[] = [
     date: { ja: '2026年11月', en: 'Nov 2026' },
     links: [mp('fable-5-2'), mp('mythos-5-2'), N.fable52],
   },
+  {
+    term: '5.6',
+    models: 'Claude Opus 5.6 / Sonnet 5.6',
+    date: { ja: '2026年12月', en: 'Dec 2026' },
+    links: [mp('opus-5-6'), mp('sonnet-5-6'), N.opus56],
+  },
 ];
